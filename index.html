@@ -75,10 +75,45 @@
       text-overflow: ellipsis;
       cursor: pointer;
     }
+    .answer-toggle {
+      width: 100%;
+      min-height: 3rem;
+      margin-top: 1.25rem;
+      padding: .55rem .75rem;
+      border: 1px solid var(--green);
+      border-radius: .55rem;
+      background: var(--green);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .answer-toggle:hover { background: #124a3d; }
     :focus-visible { outline: 3px solid #16604f; outline-offset: 3px; }
     .question { padding: clamp(1rem, 4vw, 2.6rem); }
     .unit-name { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--green); }
     h2 { margin: 0 0 1.15rem; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.25; }
+    .answer-group { border-top: 1px solid var(--line); padding-block: 1rem; }
+    .answer-group:last-child { padding-bottom: 0; }
+    .answer-group h3 { margin: 0 0 .7rem; color: var(--green); font-size: 1.12rem; }
+    .answer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: .4rem .75rem;
+      margin: 0;
+    }
+    .answer-list > div {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      gap: .6rem;
+      padding: .52rem .65rem;
+      border-radius: .45rem;
+      background: #f2f8f4;
+      line-height: 1.5;
+    }
+    .answer-list dt { color: var(--green); font-weight: 700; }
+    .answer-list dd { margin: 0; overflow-wrap: anywhere; }
     .prose { font-size: 1.03rem; line-height: 1.8; overflow-wrap: anywhere; }
     .prose p, .prose ul, .prose ol { margin: .65rem 0 1.05rem; }
     .prose :last-child { margin-bottom: 0; }
@@ -160,6 +195,8 @@
 <option value="3-3">第 3-3 題</option></select>
         </div>
       </div>
+      <button type="button" id="answer-toggle" class="answer-toggle"
+              aria-controls="all-answers" aria-expanded="false" hidden>顯示全部答案</button>
       <p id="selection-status" class="sr-only" role="status"></p>
       <noscript><p>啟用 JavaScript 後即可切換題目。</p></noscript>
     </section>
@@ -208,6 +245,25 @@
 <p><strong>跟做小例題</strong>　同一份氣體由 4 L 壓到 2 L，且溫度不變。相同的粒子數從原本分布在 4 L 改成分布在 2 L，所以每公升的粒子數變為兩倍。波以耳定律也給出氣壓變為兩倍。</p>
 </div></details>
       </article>
+      <section id="all-answers" class="question" aria-labelledby="answers-title" hidden>
+        <h2 id="answers-title">全部答案</h2>
+        <section class="answer-group"><h3>波以耳定律</h3>
+<dl class="answer-list"><div><dt>第 1-1 題</dt><dd>(D) 粒子每秒撞擊單位面積筒壁的次數增加</dd></div><div><dt>第 1-2 題</dt><dd>(A) 粒子撞擊單位面積器壁的頻率降低</dd></div><div><dt>第 1-3 題</dt><dd>(C) 平均動能不變，氣壓增大</dd></div><div><dt>第 3-1 題</dt><dd>(D) 2.6 atm</dd></div><div><dt>第 3-2 題</dt><dd>(C) 2.75 atm</dd></div><div><dt>第 3-3 題</dt><dd>(A) 8 atm</dd></div></dl></section>
+<section class="answer-group"><h3>查理定律</h3>
+<dl class="answer-list"><div><dt>第 3-1 題</dt><dd>(B) 200 mL</dd></div><div><dt>第 3-2 題</dt><dd>(C) 280 mL</dd></div><div><dt>第 3-3 題</dt><dd>(C) 180 mL</dd></div><div><dt>第 5-1 題</dt><dd>(B) 200 K → 210 K</dd></div><div><dt>第 5-2 題</dt><dd>(C) 200 K → 205 K</dd></div><div><dt>第 5-3 題</dt><dd>(B) 0 ℃ → 4 ℃</dd></div></dl></section>
+<section class="answer-group"><h3>亞佛加厥定律</h3>
+<dl class="answer-list"><div><dt>第 3-1 題</dt><dd>(C) He</dd></div><div><dt>第 3-2 題</dt><dd>(D) CH₄</dd></div><div><dt>第 3-3 題</dt><dd>(D) CO₂</dd></div><div><dt>第 5-1 題</dt><dd>(B) 21 g</dd></div><div><dt>第 5-2 題</dt><dd>(C) 2 g</dd></div><div><dt>第 5-3 題</dt><dd>(B) 24 g</dd></div></dl></section>
+<section class="answer-group"><h3>理想氣體方程式</h3>
+<dl class="answer-list"><div><dt>第 1-1 題</dt><dd>(A) 三者相等</dd></div><div><dt>第 1-2 題</dt><dd>(D) 裝 CO₂ 的容器</dd></div><div><dt>第 1-3 題</dt><dd>(D) 裝氮氣的容器</dd></div><div><dt>第 3-1 題</dt><dd>(A) atm·L/(mol·K)</dd></div><div><dt>第 3-2 題</dt><dd>(B) J/(mol·K)</dd></div><div><dt>第 3-3 題</dt><dd>(B) 62.4 mmHg·L/(mol·K)</dd></div><div><dt>第 4-1 題</dt><dd>(D) 3：4</dd></div><div><dt>第 4-2 題</dt><dd>(A) 5：3</dd></div><div><dt>第 4-3 題</dt><dd>(A) 1：1</dd></div><div><dt>第 5-1 題</dt><dd>(B) 127 ℃</dd></div><div><dt>第 5-2 題</dt><dd>(A) 207 ℃</dd></div><div><dt>第 5-3 題</dt><dd>(C) 147 ℃</dd></div></dl></section>
+<section class="answer-group"><h3>道耳頓分壓定律</h3>
+<dl class="answer-list"><div><dt>第 3-1 題</dt><dd>(B) 0.25</dd></div><div><dt>第 3-2 題</dt><dd>(D) 0.75</dd></div><div><dt>第 3-3 題</dt><dd>(A) 0.15</dd></div><div><dt>第 4-1 題</dt><dd>(A) 600 mmHg</dd></div><div><dt>第 4-2 題</dt><dd>(B) 0.5 atm</dd></div><div><dt>第 4-3 題</dt><dd>(A) 100 kPa</dd></div><div><dt>第 5-1 題</dt><dd>(B) 2：1</dd></div><div><dt>第 5-2 題</dt><dd>(C) 11：7</dd></div><div><dt>第 5-3 題</dt><dd>(C) 1：1</dd></div></dl></section>
+<section class="answer-group"><h3>排水集氣法與水蒸氣分壓</h3>
+<dl class="answer-list"><div><dt>第 2-1 題</dt><dd>(B) 732 mmHg</dd></div><div><dt>第 2-2 題</dt><dd>(D) 738 mmHg</dd></div><div><dt>第 2-3 題</dt><dd>(A) 729 mmHg</dd></div><div><dt>第 3-1 題</dt><dd>(A) 730 mmHg</dd></div><div><dt>第 3-2 題</dt><dd>(D) 726 mmHg</dd></div><div><dt>第 3-3 題</dt><dd>(A) 712 mmHg</dd></div><div><dt>第 5-1 題</dt><dd>(D) 91.0 mL</dd></div><div><dt>第 5-2 題</dt><dd>(B) 71.6 mL</dd></div><div><dt>第 5-3 題</dt><dd>(B) 123.9 mL</dd></div></dl></section>
+<section class="answer-group"><h3>水蒸氣、相對濕度與含液體容器</h3>
+<dl class="answer-list"><div><dt>第 4-1 題</dt><dd>(D) 1.00 atm</dd></div><div><dt>第 4-2 題</dt><dd>(C) 0.612 atm</dd></div><div><dt>第 4-3 題</dt><dd>(D) 355 mmHg</dd></div><div><dt>第 5-1 題</dt><dd>(A) 0.79 g</dd></div><div><dt>第 5-2 題</dt><dd>(C) 0.44 g</dd></div><div><dt>第 5-3 題</dt><dd>(C) 1.83 g</dd></div></dl></section>
+<section class="answer-group"><h3>壓力計與壓力單位</h3>
+<dl class="answer-list"><div><dt>第 3-1 題</dt><dd>(A) 608 torr</dd></div><div><dt>第 3-2 題</dt><dd>(C) 1.10 atm</dd></div><div><dt>第 3-3 題</dt><dd>(D) 72.2 cmHg</dd></div></dl></section>
+      </section>
       <details class="basics">
         <summary>從零開始讀這份題本</summary>
         <div class="prose"><p>這份零基礎詳解對應《氣體定律變化題練習》的 <strong>57 題</strong>。找題時請一起看主題和題號。例如「查理定律 3-2」是查理定律中，基礎練習第 3 題的第 2 道變化題。</p>
@@ -3034,8 +3090,17 @@
     const unitSelect = document.getElementById('unit');
     const questionSelect = document.getElementById('question');
     const solution = document.getElementById('solution');
+    const allAnswers = document.getElementById('all-answers');
+    const answerToggle = document.getElementById('answer-toggle');
     const selectionStatus = document.getElementById('selection-status');
     let displayedUnit = unitSelect.value;
+
+    function setAnswerView(showAnswers) {
+      allAnswers.hidden = !showAnswers;
+      solution.hidden = showAnswers;
+      answerToggle.setAttribute('aria-expanded', String(showAnswers));
+      answerToggle.textContent = showAnswers ? '返回單題詳解' : '顯示全部答案';
+    }
 
     function showQuestion(unit, number, announce = false) {
       if (unit !== displayedUnit) {
@@ -3049,6 +3114,7 @@
 
       const template = document.getElementById('question-' + unit + '-' + questionSelect.value);
       solution.replaceChildren(template.content.cloneNode(true));
+      setAnswerView(false);
       if (announce) {
         const unitName = solution.querySelector('.unit-name').textContent;
         const heading = solution.querySelector('h2').textContent;
@@ -3068,6 +3134,13 @@
       const hash = '#' + unitSelect.value + '/' + questionSelect.value;
       if (window.location.hash !== hash) window.location.hash = hash;
     }
+
+    answerToggle.addEventListener('click', () => {
+      const showAnswers = allAnswers.hidden;
+      setAnswerView(showAnswers);
+      selectionStatus.textContent = showAnswers ? '已顯示全部答案' : '已返回單題詳解';
+    });
+    answerToggle.hidden = false;
 
     unitSelect.addEventListener('change', () => {
       showQuestion(unitSelect.value, undefined, true);
