@@ -1,0 +1,3087 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高二化學氣體定律題庫。選擇單元及題號，查看完整題目、選項、逐步詳解與易錯提醒。">
+  <meta name="theme-color" content="#102f2b">
+  <title>氣體定律變化題練習詳解</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b29;
+      --muted: #4e6660;
+      --green: #16604f;
+      --line: #dce7e1;
+      --page: #eef4f0;
+      font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { width: min(73rem, calc(100% - 3rem)); margin-inline: auto; }
+    .hero {
+      border-bottom: .32rem solid #b7dc8d;
+      background: linear-gradient(112deg, #102f2b 30%, #164f41);
+      color: #fff;
+      padding: clamp(2.3rem, 6vw, 5rem) 0 clamp(2.1rem, 5vw, 3.45rem);
+    }
+    .hero p { margin: 0; color: #d1e9de; font-size: .95rem; }
+    .hero h1 {
+      margin: .55rem 0 .85rem;
+      font-size: clamp(1.8rem, 4.8vw, 3.55rem);
+      line-height: 1.22;
+      letter-spacing: .015em;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding-block: clamp(1rem, 3.5vw, 2.5rem) 3rem;
+    }
+    .picker, .question, .basics {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 1.05rem;
+    }
+    .picker { position: sticky; top: 1.25rem; padding: 1.35rem; }
+    .field + .field { margin-top: 1.12rem; }
+    label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: .43rem; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border: solid var(--green);
+      border-width: 0 2px 2px 0;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-72%) rotate(45deg);
+      pointer-events: none;
+    }
+    select {
+      appearance: none;
+      width: 100%;
+      min-height: 3.15rem;
+      font: inherit;
+      color: var(--ink);
+      background: #f7faf8;
+      border: 1px solid #a9bfb4;
+      border-radius: .55rem;
+      padding: .6rem 2.1rem .6rem .75rem;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    :focus-visible { outline: 3px solid #16604f; outline-offset: 3px; }
+    .question { padding: clamp(1rem, 4vw, 2.6rem); }
+    .unit-name { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: var(--green); }
+    h2 { margin: 0 0 1.15rem; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.25; }
+    .prose { font-size: 1.03rem; line-height: 1.8; overflow-wrap: anywhere; }
+    .prose p, .prose ul, .prose ol { margin: .65rem 0 1.05rem; }
+    .prose :last-child { margin-bottom: 0; }
+    .prose li + li { margin-top: .38rem; }
+    .prose ol, .prose ul { padding-inline-start: 1.55rem; }
+    .prose h3 { margin: 1.55rem 0 .45rem; color: var(--green); font-size: 1.12rem; }
+    .prose blockquote {
+      margin: 0;
+      padding: 1rem 1.22rem;
+      border-radius: 0 .6rem .6rem 0;
+      border-inline-start: .25rem solid #3c806f;
+      background: #edf6f1;
+      font-weight: 570;
+    }
+    .prose blockquote p { margin: 0; }
+    .prose .answer, .prose .tip { padding: .78rem 1rem; border-radius: .58rem; }
+    .prose .answer { color: #184636; background: #e9f3db; margin-top: 1.35rem; }
+    .prose .tip { color: #594514; background: #fff8e1; margin-top: 1.35rem; }
+    .guide { margin-top: 1.65rem; border-top: 1px solid var(--line); }
+    .guide summary { padding: 1rem 0 .1rem; }
+    .basics { margin-top: 1rem; padding: .95rem clamp(1rem, 4vw, 2.6rem); }
+    summary {
+      color: var(--green);
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    details > .prose { margin-block: .65rem .35rem; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .52rem .66rem; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+    th { background: #edf6f1; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 48rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .picker { position: static; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p>高二化學 · 上學期第二次段考</p>
+      <h1>氣體定律變化題練習詳解</h1>
+      <p>8 個單元 · 57 題</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="picker" aria-label="選擇題目">
+      <div class="field">
+        <label for="unit">單元</label>
+        <div class="select-wrap">
+          <select id="unit"><option value="01">波以耳定律（6 題）</option>
+<option value="02">查理定律（6 題）</option>
+<option value="03">亞佛加厥定律（6 題）</option>
+<option value="04">理想氣體方程式（12 題）</option>
+<option value="05">道耳頓分壓定律（9 題）</option>
+<option value="06">排水集氣法與水蒸氣分壓（9 題）</option>
+<option value="07">水蒸氣、相對濕度與含液體容器（6 題）</option>
+<option value="08">壓力計與壓力單位（3 題）</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="question">題號</label>
+        <div class="select-wrap">
+          <select id="question"><option value="1-1">第 1-1 題</option>
+<option value="1-2">第 1-2 題</option>
+<option value="1-3">第 1-3 題</option>
+<option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option></select>
+        </div>
+      </div>
+      <p id="selection-status" class="sr-only" role="status"></p>
+      <noscript><p>啟用 JavaScript 後即可切換題目。</p></noscript>
+    </section>
+    <div>
+      <article id="solution" class="question" aria-labelledby="question-title">
+        <p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 1-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>將注射筒的出口封住，在溫度不變的情況下把活塞往內推。筒內壓力增大的主要原因為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 粒子的平均動能增加</li>
+<li>(B) 筒內粒子總數增加</li>
+<li>(C) 每個粒子的質量增加</li>
+<li>(D) 粒子每秒撞擊單位面積筒壁的次數增加</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>注射筒的前端封住了，只有活塞能移動。「往內推」是把氣體能活動的空間縮小。題目先告訴你壓力會變大，要你解釋原因。</li>
+<li>看到選項有「動能、總數、質量、碰撞次數」時，先決定每個量受哪個條件控制。溫度控制平均動能，密封控制粒子總數，壓縮改變的是空間大小。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>先辨認條件。注射筒的出口封住，筒內粒子總數 N 不變。活塞往內推使體積 V 減少，題目又指定溫度不變。</li>
+<li>對同一種氣體，絕對溫度決定粒子的平均平動動能。恆溫時，平均動能和平均運動速率維持原值。</li>
+<li>筒內的粒子數密度 N/V 增加，單位時間內撞擊單位面積筒壁的次數變多。每次碰撞會把動量傳給筒壁，碰撞更頻繁使筒壁所受的平均作用力除以面積後變大，氣壓因而上升。</li>
+<li>用波以耳定律核對。固定氣體量和溫度時，PV 為常數，因此 V 變小，P 必須變大。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 粒子每秒撞擊單位面積筒壁的次數增加</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。平均平動動能由溫度決定。題目指定恆溫，故沒有平均動能增加的條件。</li>
+<li><strong>(B) 錯誤</strong>。筒口密封，粒子無法進出。增加的是單位體積內的粒子數。</li>
+<li><strong>(C) 錯誤</strong>。壓縮改變粒子的間距與分布密度，每個粒子的質量維持原值。</li>
+<li><strong>(D) 正確</strong>。這項直接指出壓力增大的微觀原因，也符合定溫時 P 與 V 成反比。</li>
+</ul>
+<p class="tip"><strong>易錯提醒</strong>　實際快速壓縮時氣體可能暫時升溫。本題已指定溫度不變，應依題意比較兩個恆溫狀態。</p>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　把「粒子總數」「粒子密度」「粒子快慢」分開。密閉使總數固定，恆溫使平均平動動能固定。改變容積會改變粒子的密集程度。</p>
+<p><strong>跟做小例題</strong>　同一份氣體由 4 L 壓到 2 L，且溫度不變。相同的粒子數從原本分布在 4 L 改成分布在 2 L，所以每公升的粒子數變為兩倍。波以耳定律也給出氣壓變為兩倍。</p>
+</div></details>
+      </article>
+      <details class="basics">
+        <summary>從零開始讀這份題本</summary>
+        <div class="prose"><p>這份零基礎詳解對應《氣體定律變化題練習》的 <strong>57 題</strong>。找題時請一起看主題和題號。例如「查理定律 3-2」是查理定律中，基礎練習第 3 題的第 2 道變化題。</p>
+<p>先讀本節，再讀各主題開頭的觀念和小例題。看到題目時，可以先看「零基礎讀題」並試著列式，再往下核對每一步。</p>
+<h3>先認識四個常見符號</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">符號</th>
+<th style="text-align:left">白話意思</th>
+<th style="text-align:left">常用單位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">P</td>
+<td style="text-align:left">壓力。氣體一直撞擊容器壁，壓力表示每單位面積受到的力。</td>
+<td style="text-align:left">atm、mmHg、torr、kPa</td>
+</tr>
+<tr>
+<td style="text-align:left">V</td>
+<td style="text-align:left">體積。氣體可以分布的空間。</td>
+<td style="text-align:left">L、mL、m³</td>
+</tr>
+<tr>
+<td style="text-align:left">n</td>
+<td style="text-align:left">莫耳數。用來表示粒子有多少。1 mol 約有 6.02 × 10²³ 個指定的粒子。</td>
+<td style="text-align:left">mol</td>
+</tr>
+<tr>
+<td style="text-align:left">T</td>
+<td style="text-align:left">絕對溫度。氣體公式裡使用開爾文溫度。</td>
+<td style="text-align:left">K</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>氣體常數 R</strong>。R 是將 P、V、n、T 連起來的固定係數。它的數值與使用的單位配套。用 atm、L、mol、K 時，本題卷取 0.082。</li>
+<li><strong>1 L＝1000 mL</strong>。如果只求同單位的體積比，例如 200 mL ÷ 100 mL，兩個 mL 會約掉。要代入帶單位的氣體常數 R 時，體積就須和 R 的單位配合。</li>
+<li><strong>絕對溫度換算</strong>。本題卷採 T (K)＝t (℃)＋273。例如 27 ℃＝300 K，−23 ℃＝250 K，0 ℃＝273 K。題目若已寫 300 K，就直接代入。0 K 為絕對零度，攝氏的 0 ℃ 對應約 273 K。</li>
+<li><strong>溫差和溫度比要分開看</strong>。27 ℃升到 37 ℃，差 10 ℃。換成 300 K 升到 310 K，仍相差 10 K。求增加比例時用 10÷300，因為分母是起始的絕對溫度。</li>
+<li><strong>下標用來對照狀態</strong>。P₁、V₁、T₁ 是第一個狀態的數字，P₂、V₂、T₂ 是第二個狀態的數字。先把同一狀態的數字寫在一起，以免把初溫和末溫互換。</li>
+</ul>
+<h3>開始算以前會用到的基本觀念</h3>
+<ul>
+<li><strong>什麼是氣體粒子</strong>。氣體由很多不停運動的微小粒子組成。有些粒子是一個原子，例如 He，有些粒子是一個分子，例如 O₂。一份氣體的平均平動動能，就是取粒子因移動而具有的能量的平均值。</li>
+<li><strong>動能與動量</strong>。動能描述粒子運動具有多少能量。動量與粒子的質量、速度有關。粒子撞到容器壁並反彈時會改變動量，因而對壁施力。後面的碰壁題用這個想法解釋壓力。</li>
+<li><strong>什麼是理想氣體</strong>。這是本題卷使用的計算模型。先忽略粒子本身占的體積和粒子間的作用力，就可用 PV＝nRT 連起壓力、體積、莫耳數與溫度。</li>
+<li><strong>並排的符號表示相乘</strong>。PV 是 P×V，nRT 是 n×R×T。若 PV＝nRT，等號左右同除以 V，就得到 P＝nRT/V。</li>
+<li><strong>比例、分數和百分比</strong>。1/4 是 1÷4＝0.25，也可以寫成 25%。要把百分率放進乘法，就先除以 100。兩個同單位的量相除時，單位會約掉。例如 25 mmHg÷100 mmHg＝0.25。</li>
+<li><strong>分清比值的次序</strong>。A：B 表示 A 在前、B 在後。若 A 為 60、B 為 40，兩項同除以 20 得 3：2。反過來問 B：A，才寫 2：3。</li>
+</ul>
+<h3>怎麼從題目找出保持不變的量</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">題目用語</th>
+<th style="text-align:left">可以先記下什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">同一份氣體、定量、密閉且沒有反應</td>
+<td style="text-align:left">莫耳數 n 不變。用活塞改變體積時，容器仍可以是密閉的。</td>
+</tr>
+<tr>
+<td style="text-align:left">恆溫、定溫</td>
+<td style="text-align:left">溫度 T 不變。</td>
+</tr>
+<tr>
+<td style="text-align:left">定壓、壓力保持不變</td>
+<td style="text-align:left">壓力 P 不變。</td>
+</tr>
+<tr>
+<td style="text-align:left">剛性容器、容積固定</td>
+<td style="text-align:left">體積 V 不變。剛性是說容器大小固定，密閉是說氣體不進出。</td>
+</tr>
+<tr>
+<td style="text-align:left">原為真空</td>
+<td style="text-align:left">容器原先沒有其他氣體，計算總壓時無須加上原有成分。</td>
+</tr>
+<tr>
+<td style="text-align:left">同溫同壓</td>
+<td style="text-align:left">比較的氣體有相同的 T 和 P，可用體積比較莫耳數。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>第一次列式時照這四步</h3>
+<ol>
+<li><strong>先圈題目的最後一句</strong>。分清它要的是總壓、某成分的分壓、體積、莫耳分率還是克數。</li>
+<li><strong>把每個數字寫成「物理量＋單位」</strong>。例如 750 mmHg 和 8.16 cm 分別是壓力和長度。兩者相加之前，要先把水柱高度換算成壓差。</li>
+<li><strong>找出固定的量，再選公式</strong>。若看到定溫、定量，才可直接用 P₁V₁＝P₂V₂。若看到定壓、定量，就比較 V/T。若有好幾個量不同，可回到 PV＝nRT，逐項代入。</li>
+<li><strong>用方向和單位驗算</strong>。例如定量氣體在恆溫下被壓縮，氣壓應升高。題目若要 mL，最後的單位也應是 mL。先保留計算中的小數，最後一行再取近似值。</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+  <template id="question-01-1-1"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 1-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>將注射筒的出口封住，在溫度不變的情況下把活塞往內推。筒內壓力增大的主要原因為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 粒子的平均動能增加</li>
+<li>(B) 筒內粒子總數增加</li>
+<li>(C) 每個粒子的質量增加</li>
+<li>(D) 粒子每秒撞擊單位面積筒壁的次數增加</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>注射筒的前端封住了，只有活塞能移動。「往內推」是把氣體能活動的空間縮小。題目先告訴你壓力會變大，要你解釋原因。</li>
+<li>看到選項有「動能、總數、質量、碰撞次數」時，先決定每個量受哪個條件控制。溫度控制平均動能，密封控制粒子總數，壓縮改變的是空間大小。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>先辨認條件。注射筒的出口封住，筒內粒子總數 N 不變。活塞往內推使體積 V 減少，題目又指定溫度不變。</li>
+<li>對同一種氣體，絕對溫度決定粒子的平均平動動能。恆溫時，平均動能和平均運動速率維持原值。</li>
+<li>筒內的粒子數密度 N/V 增加，單位時間內撞擊單位面積筒壁的次數變多。每次碰撞會把動量傳給筒壁，碰撞更頻繁使筒壁所受的平均作用力除以面積後變大，氣壓因而上升。</li>
+<li>用波以耳定律核對。固定氣體量和溫度時，PV 為常數，因此 V 變小，P 必須變大。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 粒子每秒撞擊單位面積筒壁的次數增加</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。平均平動動能由溫度決定。題目指定恆溫，故沒有平均動能增加的條件。</li>
+<li><strong>(B) 錯誤</strong>。筒口密封，粒子無法進出。增加的是單位體積內的粒子數。</li>
+<li><strong>(C) 錯誤</strong>。壓縮改變粒子的間距與分布密度，每個粒子的質量維持原值。</li>
+<li><strong>(D) 正確</strong>。這項直接指出壓力增大的微觀原因，也符合定溫時 P 與 V 成反比。</li>
+</ul>
+<p class="tip"><strong>易錯提醒</strong>　實際快速壓縮時氣體可能暫時升溫。本題已指定溫度不變，應依題意比較兩個恆溫狀態。</p>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　把「粒子總數」「粒子密度」「粒子快慢」分開。密閉使總數固定，恆溫使平均平動動能固定。改變容積會改變粒子的密集程度。</p>
+<p><strong>跟做小例題</strong>　同一份氣體由 4 L 壓到 2 L，且溫度不變。相同的粒子數從原本分布在 4 L 改成分布在 2 L，所以每公升的粒子數變為兩倍。波以耳定律也給出氣壓變為兩倍。</p>
+</div></details></template>
+<template id="question-01-1-2"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 1-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>將密閉容器中的定量氣體在恆溫下膨脹。哪一項最能解釋氣體壓力下降？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 粒子撞擊單位面積器壁的頻率降低</li>
+<li>(B) 粒子的總數減少</li>
+<li>(C) 粒子的平均速率降低</li>
+<li>(D) 氣體分子的大小縮小</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>把「恆溫膨脹」拆成兩件事。溫度維持原值，氣體空間變大。因為容器密閉，空間變大也不會增加或放出粒子。</li>
+<li>試用同一個杯子的刻度想數密度。假設平均有 12 個代表粒子分布在 3 格，平均每格 4 個。若分布到 6 格，每格平均 2 個。這正是膨脹後粒子變稀疏的意思。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>「密閉」代表氣體的粒子總數固定，「恆溫」代表粒子的平均平動動能固定。因此膨脹時主要改變的是粒子所分布的空間。</li>
+<li>體積增加後，粒子數密度 N/V 下降。粒子的運動速率分布維持原狀，但每秒撞擊單位面積器壁的次數減少。</li>
+<li>每單位面積、每單位時間傳給器壁的動量減少，故壓力降低。用定溫關係 P₂/P₁＝V₁/V₂ 檢查，V₂＞V₁ 時確有 P₂＜P₁。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 粒子撞擊單位面積器壁的頻率降低</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。膨脹使粒子更稀疏，這正是單位面積器壁被撞擊的頻率降低的原因。</li>
+<li><strong>(B) 錯誤</strong>。密閉容器沒有粒子流出，粒子總數固定。</li>
+<li><strong>(C) 錯誤</strong>。同一種氣體的溫度不變，平均速率不會因體積變大而降低。</li>
+<li><strong>(D) 錯誤</strong>。容器變大使粒子間距平均增大，分子本身大小不因膨脹而改變。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　把「粒子總數」「粒子密度」「粒子快慢」分開。密閉使總數固定，恆溫使平均平動動能固定。改變容積會改變粒子的密集程度。</p>
+<p><strong>跟做小例題</strong>　同一份氣體由 4 L 壓到 2 L，且溫度不變。相同的粒子數從原本分布在 4 L 改成分布在 2 L，所以每公升的粒子數變為兩倍。波以耳定律也給出氣壓變為兩倍。</p>
+</div></details></template>
+<template id="question-01-1-3"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 1-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>同一份氮氣在恆溫下從 2 L 壓縮至 1 L。下列關於粒子平均動能與氣壓的敘述，何者正確？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 平均動能增大，氣壓增大</li>
+<li>(B) 平均動能減小，氣壓不變</li>
+<li>(C) 平均動能不變，氣壓增大</li>
+<li>(D) 平均動能不變，氣壓減小</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這題要同時判斷兩件事，一是粒子的平均動能是否改變，二是氣壓往哪個方向變化。先各自回答，再從選項找能同時符合的組合。</li>
+<li>在草稿寫「V₁＝2 L，V₂＝1 L，T 不變」。題目沒給原壓力，可以先用 P₁ 代表。要求末壓的倍數時，已知體積就足夠。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>同一份氮氣代表 n 固定。題目給定恆溫，所以壓縮前後的平均平動動能相同。</li>
+<li>以波以耳定律 P₁V₁＝P₂V₂ 代入 V₁＝2 L、V₂＝1 L，得到 P₂＝P₁×2/1＝2P₁。</li>
+<li>因此粒子平均動能不變，而氣壓變為原來的兩倍。粒子的運動快慢維持原狀，容器內的粒子數密度則變為兩倍。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 平均動能不變，氣壓增大</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。氣壓增大正確，但恆溫下平均動能沒有增大。</li>
+<li><strong>(B) 錯誤</strong>。恆溫下平均動能不會減小。體積減半且氣體量固定時，氣壓也會增加。</li>
+<li><strong>(C) 正確</strong>。同時符合恆溫所決定的平均動能，以及波以耳定律給出的壓力變化。</li>
+<li><strong>(D) 錯誤</strong>。平均動能不變正確，但定溫壓縮使氣壓上升，方向與此選項相反。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　把「粒子總數」「粒子密度」「粒子快慢」分開。密閉使總數固定，恆溫使平均平動動能固定。改變容積會改變粒子的密集程度。</p>
+<p><strong>跟做小例題</strong>　同一份氣體由 4 L 壓到 2 L，且溫度不變。相同的粒子數從原本分布在 4 L 改成分布在 2 L，所以每公升的粒子數變為兩倍。波以耳定律也給出氣壓變為兩倍。</p>
+</div></details></template>
+<template id="question-01-3-1"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>4 L 的容器裝有 2 atm 的氮氣，6 L 的容器裝有 3 atm 的氬氣。在定溫下將兩容器內的氣體全部移入原為真空的 10 L 容器，混合後總壓為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1.3 atm</li>
+<li>(B) 2.5 atm</li>
+<li>(C) 5 atm</li>
+<li>(D) 2.6 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這裡一共有三個容器。4 L 裝氮氣，6 L 裝氬氣，10 L 是接收容器。所求是第三個容器裡兩種氣體合計的壓力。</li>
+<li>草稿可以分成兩小列。氮氣把 2 atm 和 4 L 配在一起，氬氣把 3 atm 和 6 L 配在一起。先各自算壓力乘體積，兩列相加後才使用末態的 10 L。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>此題有兩份氣體。先用 PV＝nRT 比較氣體量。在共同的溫度下，每份氣體的 PV 乘積都等於其莫耳數乘以同一個 RT。</li>
+<li>氮氣的 PV 為 2 atm×4 L＝8 atm·L。氬氣的 PV 為 3 atm×6 L＝18 atm·L。全部轉移後，總莫耳數所對應的 nRT 為 8＋18＝26 atm·L。</li>
+<li>接收容器原為真空，沒有原先氣體的分壓須加入。末態容積為 10 L，所以 P總＝26 atm·L÷10 L＝2.6 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 2.6 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。1.3 atm 只有正確值的一半。26 atm·L 應除以末態的 10 L，整個系統只除一次。</li>
+<li><strong>(B) 錯誤</strong>。2.5 atm 是 2 atm 與 3 atm 的算術平均。兩份氣體原容積為 4 L 與 6 L，所占權重不同。</li>
+<li><strong>(C) 錯誤</strong>。5 atm 是直接把兩個原始氣壓相加。混合後應相加的是各成分已換算到 10 L 時的分壓。</li>
+<li><strong>(D) 正確</strong>。氮氣在新瓶中貢獻 0.8 atm，氬氣貢獻 1.8 atm，加總為 2.6 atm。</li>
+</ul>
+<p class="tip"><strong>易錯提醒</strong>　本題的接收容積剛好等於兩原容積之和，所以答案會介於原來的 2 atm 與 3 atm 之間。這項檢查要以末態容積確實為兩原容積之和為前提。</p>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　兩份氣體原來在不同容器。氣體量同時取決於原壓力與原容積。在同一溫度下，各瓶的 P×V 等於該瓶的莫耳數乘以同一個 RT，才可以把兩個 P×V 加在一起。</p>
+<p><strong>跟做小例題</strong>　有 1 L、2 atm 的氣體和 2 L、1 atm 的氣體。兩份各提供 2×1＝2 atm·L 和 1×2＝2 atm·L。全部移入 4 L 的真空容器後，總壓為 (2＋2)÷4＝1 atm。除數是接收容器的 4 L。</p>
+</div></details></template>
+<template id="question-01-3-2"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>3 L 的容器裝有 4 atm 的氦氣，5 L 的容器裝有 2 atm 的氮氣。在定溫下將兩容器內的氣體全部移入原為真空的 8 L 容器，混合後總壓為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 3 atm</li>
+<li>(B) 2 atm</li>
+<li>(C) 2.75 atm</li>
+<li>(D) 6 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>3 L、4 atm 屬於氦氣。5 L、2 atm 屬於氮氣。接收容器的 8 L 只有在計算末態時才用到。</li>
+<li>算完總和 22 atm·L 之後，22÷8 可拆成 16÷8＋6÷8＝2＋0.75。除式中的 L 消掉，留下 atm。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>氦氣與氮氣都全部移入原為真空的容器。定溫時可把 nRT 換成各份氣體原先的 PV，再相加。</li>
+<li>氦氣對應 4 atm×3 L＝12 atm·L，氮氣對應 2 atm×5 L＝10 atm·L，合計 22 atm·L。</li>
+<li>除以末態容積 8 L，得 P總＝22/8＝2.75 atm。用分壓重算，12/8＝1.50 atm，10/8＝1.25 atm，兩者之和也是 2.75 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 2.75 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。3 atm 是兩個原始壓力的平均值。4 atm 的氣體原來只占 3 L，2 atm 的氣體占 5 L，故總壓低於 3 atm。</li>
+<li><strong>(B) 錯誤</strong>。2 atm 是氮氣在原瓶的壓力。移入後，氮氣在 8 L 的分壓為 1.25 atm，還須加上氦氣分壓。</li>
+<li><strong>(C) 正確</strong>。已將兩份氣體的 PV 相加，並使用題目指定的末態體積 8 L。</li>
+<li><strong>(D) 錯誤</strong>。6 atm 是原始壓力的直接相加。這些壓力分別在 3 L 和 5 L 時成立，須先換算到同一個末態容積。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　兩份氣體原來在不同容器。氣體量同時取決於原壓力與原容積。在同一溫度下，各瓶的 P×V 等於該瓶的莫耳數乘以同一個 RT，才可以把兩個 P×V 加在一起。</p>
+<p><strong>跟做小例題</strong>　有 1 L、2 atm 的氣體和 2 L、1 atm 的氣體。兩份各提供 2×1＝2 atm·L 和 1×2＝2 atm·L。全部移入 4 L 的真空容器後，總壓為 (2＋2)÷4＝1 atm。除數是接收容器的 4 L。</p>
+</div></details></template>
+<template id="question-01-3-3"><p class="unit-name">波以耳定律</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>2 L 的容器裝有 6 atm 的氖氣，4 L 的容器裝有 3 atm 的氬氣。在定溫下將兩容器內的氣體全部移入原為真空的 3 L 容器，混合後總壓為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 8 atm</li>
+<li>(B) 4 atm</li>
+<li>(C) 9 atm</li>
+<li>(D) 6 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>末態容器只有 3 L，和兩個舊容器相加的 6 L 不同。題目說兩份氣體都移進去，兩份氣體會混合並分布到同一個 3 L 空間。</li>
+<li>可以先找各成分的末態分壓。對氖氣用原來的 6 atm×2 L，再除以 3 L。對氬氣用原來的 3 atm×4 L，也除以 3 L。最後再把兩個分壓相加。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>把兩種氣體當成互不反應的理想氣體。定溫轉移前後，兩者各自的莫耳數不變，故可比較各自的 PV。</li>
+<li>氖氣對應 6 atm×2 L＝12 atm·L。氬氣對應 3 atm×4 L＝12 atm·L。「原壓力不同」仍可能有相同的氣體莫耳數。</li>
+<li>在共同的 3 L 末態容器中，氖氣與氬氣各自貢獻 12/3＝4 atm，因此 P總＝4＋4＝8 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 8 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。正確加總 3 L 容器內的兩個分壓。</li>
+<li><strong>(B) 錯誤</strong>。4 atm 是其中任一成分的末態分壓。題目問的是總壓，須把兩份氣體一起計入。</li>
+<li><strong>(C) 錯誤</strong>。9 atm 是把 6 atm 與 3 atm 直接相加。兩數對應的是不同的原容積，不能視為末態分壓。</li>
+<li><strong>(D) 錯誤</strong>。6 atm 僅是氖氣原瓶內的壓力。轉移後氖氣占 3 L，分壓降為 4 atm，並與氬氣壓力相加。</li>
+</ul>
+<p class="tip"><strong>易錯提醒</strong>　此題末態容積只有 3 L，小於兩原容積之和 6 L，所以總壓高於兩個原始壓力是合理的。</p>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>體積縮小，粒子會更密集。</strong> 氣體壓力來自粒子撞擊容器壁。把同一份氣體關在 6 L 的容器，再把空間縮成 3 L。粒子總數一樣多，平均每公升內的粒子數就變成兩倍。若同時保持溫度，平均平動動能不變，空間縮小會使器壁每單位面積每秒受到更多碰撞。</p>
+<p><strong>波以耳定律適用於同一份氣體且溫度固定。</strong> 此時 P 和 V 成反比，P×V 維持同一數值。例如一份氣體在 3 L 時為 2 atm，P×V 為 6 atm·L。把它等溫壓到 2 L，壓力就變為 6÷2＝3 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　兩份氣體原來在不同容器。氣體量同時取決於原壓力與原容積。在同一溫度下，各瓶的 P×V 等於該瓶的莫耳數乘以同一個 RT，才可以把兩個 P×V 加在一起。</p>
+<p><strong>跟做小例題</strong>　有 1 L、2 atm 的氣體和 2 L、1 atm 的氣體。兩份各提供 2×1＝2 atm·L 和 1×2＝2 atm·L。全部移入 4 L 的真空容器後，總壓為 (2＋2)÷4＝1 atm。除數是接收容器的 4 L。</p>
+</div></details></template>
+<template id="options-01"><option value="1-1">第 1-1 題</option>
+<option value="1-2">第 1-2 題</option>
+<option value="1-3">第 1-3 題</option>
+<option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option></template>
+<template id="question-02-3-1"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>一份氦氣在 27 ℃時的體積為 150 mL。若壓力保持不變，溫度變為 127 ℃時，體積為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 113 mL</li>
+<li>(B) 200 mL</li>
+<li>(C) 150 mL</li>
+<li>(D) 250 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>150 mL 是氦氣在 27 ℃時已知的體積。題目要找的是它在 127 ℃的末態體積。氣體一直是同一份，並且保持相同壓力。</li>
+<li>先寫初態 150 mL、300 K，再寫末態未知 mL、400 K。用 400/300 表示末態對初態的倍數。可把比約成 4/3，然後先用 150÷3，再乘 4。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>壓力保持不變，而且是同一份氦氣，莫耳數固定。由 PV＝nRT 整理得 V/T＝nR/P，此比值前後相同。</li>
+<li>攝氏溫度換為絕對溫度。T₁＝27＋273＝300 K，T₂＝127＋273＝400 K。</li>
+<li>V₂＝V₁(T₂/T₁)＝150×400/300＝200 mL。升溫使體積由 150 mL 增加 50 mL，增幅約 33.3%。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 200 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。113 mL 接近 150×300/400＝112.5 mL，是把溫度比倒置後得到的數值。定壓加熱時體積應增加。</li>
+<li><strong>(B) 正確</strong>。200 mL 使用正確的開爾文溫度比 400/300。</li>
+<li><strong>(C) 錯誤</strong>。仍為 150 mL 代表體積沒變，但定量氣體在恆壓下升溫時需要膨脹。</li>
+<li><strong>(D) 錯誤</strong>。250 mL 比初態多了 100 mL。溫差 100 K 不能直接當成 100 mL，必須先算相對於 300 K 的增幅。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先把溫度換成 K，再用「新溫度 ÷ 舊溫度」得到體積的倍數。倍數大於 1，體積變大。倍數小於 1，體積變小。</p>
+<p><strong>跟做小例題</strong>　定壓下 40 mL 的氣體從 300 K 升至 450 K。溫度變成 450÷300＝1.5 倍，體積也變成 40×1.5＝60 mL。</p>
+</div></details></template>
+<template id="question-02-3-2"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>一份氮氣在 -23 ℃時的體積為 200 mL。若壓力保持不變，溫度變為 77 ℃時，體積為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 300 mL</li>
+<li>(B) 220 mL</li>
+<li>(C) 280 mL</li>
+<li>(D) 143 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>初溫的負號是攝氏讀數的一部分。把 −23 加 273 就會得到正的 250 K，公式中的分母用 250。</li>
+<li>末溫是 350 K。算 200×350/250 時，先用 350÷250＝1.4。若用增加量來算，就是 200 mL 的 40%，再加回原本的 200 mL。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>固定壓力及莫耳數，使用查理定律 V₁/T₁＝V₂/T₂。負攝氏溫度一樣要換算成絕對溫度。</li>
+<li>T₁＝−23＋273＝250 K，T₂＝77＋273＝350 K。溫差是 100 K，體積增加率為 100/250＝40%。</li>
+<li>末態體積 V₂＝200×350/250＝280 mL，也等於原體積 200 mL 加上 80 mL。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 280 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。300 mL 意味著體積增加 50%，本題的絕對溫度只增加 40%。</li>
+<li><strong>(B) 錯誤</strong>。220 mL 意味著增加 10%，少算了 60 mL。</li>
+<li><strong>(C) 正確</strong>。280 mL 正確反映由 250 K 升至 350 K 的 1.4 倍關係。</li>
+<li><strong>(D) 錯誤</strong>。143 mL 接近 200×250/350，是把末溫與初溫的比寫反。加熱時體積不應變小。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先把溫度換成 K，再用「新溫度 ÷ 舊溫度」得到體積的倍數。倍數大於 1，體積變大。倍數小於 1，體積變小。</p>
+<p><strong>跟做小例題</strong>　定壓下 40 mL 的氣體從 300 K 升至 450 K。溫度變成 450÷300＝1.5 倍，體積也變成 40×1.5＝60 mL。</p>
+</div></details></template>
+<template id="question-02-3-3"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>一份氧氣在 127 ℃時的體積為 240 mL。若壓力保持不變，溫度變為 27 ℃時，體積為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 120 mL</li>
+<li>(B) 320 mL</li>
+<li>(C) 180 mL</li>
+<li>(D) 240 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>「溫度變為 27 ℃」表示末溫是 27 ℃。已知的 240 mL 則對應原來的 127 ℃，不要把體積和末溫放在同一列。</li>
+<li>300/400 可以約成 3/4。拿原體積 240 mL 的四分之三，先做 240÷4，再乘 3。定壓降溫時，所得體積應小於 240 mL。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>這題是定壓降溫。固定莫耳數時，絕對溫度下降，體積也應縮小。</li>
+<li>初溫 127 ℃＝400 K，末溫 27 ℃＝300 K。末溫是初溫的 300/400＝0.75 倍。</li>
+<li>套用 V₂＝240×(300/400)，得到 180 mL。體積減少 60 mL，恰為原體積的 25%。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 180 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。120 mL 相當於體積減半，需把絕對溫度降至 200 K。本題只降至 300 K。</li>
+<li><strong>(B) 錯誤</strong>。320 mL 來自 240×400/300，把初溫與末溫交換後才會得到這個擴張結果。</li>
+<li><strong>(C) 正確</strong>。180 mL 同時符合 0.75 倍的量值與降溫縮小的方向。</li>
+<li><strong>(D) 錯誤</strong>。240 mL 等於初始體積，等同假定絕對溫度未變。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先把溫度換成 K，再用「新溫度 ÷ 舊溫度」得到體積的倍數。倍數大於 1，體積變大。倍數小於 1，體積變小。</p>
+<p><strong>跟做小例題</strong>　定壓下 40 mL 的氣體從 300 K 升至 450 K。溫度變成 450÷300＝1.5 倍，體積也變成 40×1.5＝60 mL。</p>
+</div></details></template>
+<template id="question-02-5-1"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在定壓下加熱定量氦氣。下列哪一組溫度變化造成的體積增加百分率最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0 ℃ → 10 ℃</li>
+<li>(B) 200 K → 210 K</li>
+<li>(C) 400 K → 410 K</li>
+<li>(D) 50 ℃ → 60 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目問的是「增加百分率」，意思是增加的體積占各自起始體積的百分之幾。因為沒有給每一組的起始體積，要利用定壓下體積與絕對溫度成正比。</li>
+<li>先找四組的溫差。它們恰好都增加 10 K，所以四個比較式的分子一樣。草稿只須比較四個起始絕對溫度，分母最小的就是比例最大的一組。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>先寫出定壓時的體積增加率。由 V₂/V₁＝T₂/T₁ 可得 (V₂−V₁)/V₁＝(T₂−T₁)/T₁。</li>
+<li>四組的溫差都相同，均為 10 K。因此比較的是分母的初始絕對溫度，初溫越低，相同的 10 K 所占比例越大。</li>
+<li>四組初溫依選項為 273 K、200 K、400 K、323 K。最小的是 200 K，該組增幅為 10/200×100%＝5.00%。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 200 K → 210 K</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0 ℃＝273 K，增幅為 10/273≈3.66%，小於 5.00%。</li>
+<li><strong>(B) 正確</strong>。初溫 200 K 是四組最低，10 K 升幅占初溫的 5.00%，因此最大。</li>
+<li><strong>(C) 錯誤</strong>。初溫 400 K，增幅只有 10/400＝2.50%。</li>
+<li><strong>(D) 錯誤</strong>。初溫 50 ℃＝323 K，增幅為 10/323≈3.10%。</li>
+</ul>
+<p class="tip"><strong>易錯提醒</strong>　攝氏與開爾文的溫差數值相同，但計算溫度比例時，分母必須用開爾文。</p>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　依序找「上升了幾 K」和「從幾 K 開始」，再用前者除以後者，乘 100% 表成百分率。公式 ΔT/T₁ 中的 ΔT，讀作溫度變化量，用末溫減初溫。</p>
+<p><strong>跟做小例題</strong>　同樣升高 10 K，從 100 K 開始是 10÷100＝10%，從 200 K 開始是 10÷200＝5%。若選項的溫差不同，就要把各組的分子和分母都算完再比較。</p>
+</div></details></template>
+<template id="question-02-5-2"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在定壓下加熱定量氮氣。下列哪一組溫度變化造成的體積增加百分率最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 100 K → 102 K</li>
+<li>(B) 27 ℃ → 33 ℃</li>
+<li>(C) 200 K → 205 K</li>
+<li>(D) 0 ℃ → 5 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>四組的升溫量不同，例如 100 K → 102 K 只升高 2 K，27 ℃ → 33 ℃升高 6 K。要把每一組的升溫量和它自己的起始絕對溫度配在一起。</li>
+<li>用 A 當練習。先算 102−100＝2，再算 2÷100＝0.02，乘 100% 得 2%。其他選項也照這個順序，攝氏的選項先把初溫換成 K。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>這題各組升高的溫差不同，不能只看初溫最低的一組，也不能只看升了幾度。應比較 ΔT/T₁。</li>
+<li>把含攝氏的兩組換成開爾文。27 ℃ → 33 ℃ 為 300 K → 306 K。0 ℃ → 5 ℃ 為 273 K → 278 K。</li>
+<li>每組算出的體積增幅依 A 到 D 為 2.00%、2.00%、2.50%、約 1.83%。因此 200 K → 205 K 的增幅最大。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 200 K → 205 K</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。2 K÷100 K＝2.00%。雖然初溫最低，升高的溫差也只有 2 K。</li>
+<li><strong>(B) 錯誤</strong>。6 K÷300 K＝2.00%。雖然升高 6 K，初始溫度較高，所占比例小於 2.50%。</li>
+<li><strong>(C) 正確</strong>。5 K÷200 K＝2.50%，比其他三組的增幅都大。</li>
+<li><strong>(D) 錯誤</strong>。5 K÷273 K≈1.83%。和 C 同樣增加 5 K，但起始絕對溫度較高。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　依序找「上升了幾 K」和「從幾 K 開始」，再用前者除以後者，乘 100% 表成百分率。公式 ΔT/T₁ 中的 ΔT，讀作溫度變化量，用末溫減初溫。</p>
+<p><strong>跟做小例題</strong>　同樣升高 10 K，從 100 K 開始是 10÷100＝10%，從 200 K 開始是 10÷200＝5%。若選項的溫差不同，就要把各組的分子和分母都算完再比較。</p>
+</div></details></template>
+<template id="question-02-5-3"><p class="unit-name">查理定律</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在定壓下加熱定量氬氣。下列哪一組溫度變化造成的體積增加百分率最小？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 100 K → 104 K</li>
+<li>(B) 0 ℃ → 4 ℃</li>
+<li>(C) 200 K → 205 K</li>
+<li>(D) 27 ℃ → 33 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這一題最後問「最小」，先把這兩字圈起來。每組都在升溫，所以四個增加率都會是正數，接下來比較誰最接近零。</li>
+<li>0 ℃換成 273 K，升到 4 ℃是升高 4 K。可以先比較 4/273 與 4/100。分子一樣且分母 273 較大，因此 4/273 較小，再和另外兩組比。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>題目要找體積增加百分率「最小」。即使四組都在升溫，也要比較每組 ΔT/T₁ 的值。</li>
+<li>A、B 都升高 4 K。A 從 100 K 開始，B 從 0 ℃＝273 K 開始，故 B 的比例比 A 小。</li>
+<li>把另兩組一起比較。C 的 5/200＝2.50%，D 的 6/300＝2.00%，都大於 B 的 4/273≈1.47%。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 0 ℃ → 4 ℃</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。4/100＝4.00%，是這四組增幅最大的情況。</li>
+<li><strong>(B) 正確</strong>。0 ℃要先換為 273 K，故 4/273≈1.47%，為最小值。</li>
+<li><strong>(C) 錯誤</strong>。5/200＝2.50%，仍大於最小的 1.47%。</li>
+<li><strong>(D) 錯誤</strong>。27 ℃＝300 K，6/300＝2.00%，高於 B 的增幅。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>查理定律比較固定氣量在相同壓力下的體積與溫度。</strong> 定量氣體溫度升高時，若要維持同樣的壓力，就必須分布到更大的空間。用式子寫是 V/T 固定，因此 V₂＝V₁×T₂/T₁。這個關係的 T 要用 K。</p>
+<p><strong>先分清最後體積和增加量。</strong> 例如 100 mL 變成 120 mL，末態體積為 120 mL，增加量只有 20 mL。把 20 mL 除以初態的 100 mL，就得到體積增加率 20%。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　依序找「上升了幾 K」和「從幾 K 開始」，再用前者除以後者，乘 100% 表成百分率。公式 ΔT/T₁ 中的 ΔT，讀作溫度變化量，用末溫減初溫。</p>
+<p><strong>跟做小例題</strong>　同樣升高 10 K，從 100 K 開始是 10÷100＝10%，從 200 K 開始是 10÷200＝5%。若選項的溫差不同，就要把各組的分子和分母都算完再比較。</p>
+</div></details></template>
+<template id="options-02"><option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-03-3-1"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在相同溫度與壓力下，下列氣體各取 2 g，何者的體積最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) CO₂</li>
+<li>(B) O₂</li>
+<li>(C) He</li>
+<li>(D) N₂</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>「各取 2 g」表示四種氣體都用相同的秤重數字。要選體積最大者，先問 2 g 裡面有幾莫耳，因為氣體在同溫同壓下按莫耳數分配體積。</li>
+<li>He 是單原子氦氣，M 約為 4 g/mol。N₂ 和 O₂ 一個分子各含兩個原子，CO₂ 則含 1 個碳、2 個氧。算出各自 M 後，可以直接比哪個 M 最小。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>同溫同壓下，V＝nRT/P。由於 RT/P 對四個選項相同，體積大小只看莫耳數。</li>
+<li>各取 2 g 時，n＝m/M。因 m 固定，莫耳質量 M 越小，2 g 中的粒子數和莫耳數越多。</li>
+<li>He、N₂、O₂、CO₂ 的莫耳質量分別為 4、28、32、44 g/mol。He 的 2 g 有 0.50 mol，遠多於另外三種，因此占的體積最大。</li>
+</ol>
+<p class="answer"><strong>正解　(C) He</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。2 g CO₂ 約有 0.0455 mol，四者中莫耳數最少，體積最小。</li>
+<li><strong>(B) 錯誤</strong>。2 g O₂ 有 0.0625 mol，仍遠少於氦的 0.50 mol。</li>
+<li><strong>(C) 正確</strong>。2/4＝0.50 mol，是最大莫耳數，與最大體積相對應。</li>
+<li><strong>(D) 錯誤</strong>。2 g N₂ 約有 0.0714 mol，比 O₂ 與 CO₂ 多，仍比 He 少。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　等質量時，n＝m/M 的分母越大，所得莫耳數越小。所以問「最大體積」要找最小的莫耳質量，問「最小體積」要找最大的莫耳質量。先圈最大或最小，再看化學式。</p>
+<p><strong>跟做小例題</strong>　各取 4 g 的 He 和 O₂，He 為 4÷4＝1 mol，O₂ 為 4÷32＝0.125 mol。同溫同壓時，氦氣的體積是氧氣的八倍。</p>
+</div></details></template>
+<template id="question-03-3-2"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在相同溫度與壓力下，下列氣體各取 1 g，何者的體積最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) NH₃</li>
+<li>(B) N₂</li>
+<li>(C) O₂</li>
+<li>(D) CH₄</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>比較 CH₄ 和 NH₃ 時，不能只數分子裡有幾個原子。碳、氮、氫的原子質量不同，要按化學式把各原子的相對原子質量加起來。</li>
+<li>初學容易漏讀下標。CH₄ 的 ₄ 只跟在 H 後面，所以算 12＋4×1。NH₃ 的 ₃ 只跟在 H 後面，所以算 14＋3×1。接著以各 1 g 除以各自的結果。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>題目把每種氣體的質量固定為 1 g，溫度及壓力也相同。體積的排序等同莫耳數的排序。</li>
+<li>計算各分子一莫耳的質量。CH₄＝12＋4×1＝16，NH₃＝14＋3×1＝17，N₂＝2×14＝28，O₂＝2×16＝32，單位均為 g/mol。</li>
+<li>1 g 除以 16 g/mol 得 0.0625 mol。CH₄ 的莫耳質量最小，所以取相同質量時含最多莫耳的氣體。</li>
+</ol>
+<p class="answer"><strong>正解　(D) CH₄</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。NH₃ 的 1/17≈0.0588 mol 很接近，但仍小於 CH₄ 的 0.0625 mol。</li>
+<li><strong>(B) 錯誤</strong>。N₂ 的 1/28≈0.0357 mol，小於 CH₄。</li>
+<li><strong>(C) 錯誤</strong>。O₂ 的 1/32＝0.03125 mol，是四者中最少。</li>
+<li><strong>(D) 正確</strong>。CH₄ 每莫耳只有 16 g，所以 1 g 中可取得最多莫耳，體積最大。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　等質量時，n＝m/M 的分母越大，所得莫耳數越小。所以問「最大體積」要找最小的莫耳質量，問「最小體積」要找最大的莫耳質量。先圈最大或最小，再看化學式。</p>
+<p><strong>跟做小例題</strong>　各取 4 g 的 He 和 O₂，He 為 4÷4＝1 mol，O₂ 為 4÷32＝0.125 mol。同溫同壓時，氦氣的體積是氧氣的八倍。</p>
+</div></details></template>
+<template id="question-03-3-3"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在相同溫度與壓力下，下列氣體各取 5 g，何者的體積最小？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) N₂</li>
+<li>(B) CH₄</li>
+<li>(C) H₂</li>
+<li>(D) CO₂</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這次要找的是「最小體積」。把題目翻成「同樣是 5 g，哪種材料的氣體莫耳數最少？」</li>
+<li>以 CO₂ 為例，5 g 要除以 44 g/mol。這可以想成不足一莫耳的量。比較 5/28、5/16、5/2、5/44 時，分子同為 5，最大分母會給最小數值。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>同溫同壓時，體積隨莫耳數增大。本題改問體積「最小」，應找 5 g 樣品中莫耳數最少的氣體。</li>
+<li>四個選項的莫耳質量為 N₂ 28、CH₄ 16、H₂ 2、CO₂ 44 g/mol。相同質量 m 下，n＝m/M，因此要找最大的 M。</li>
+<li>CO₂ 的 M＝44 g/mol，5/44≈0.114 mol，是最少的莫耳數，故體積最小。</li>
+</ol>
+<p class="answer"><strong>正解　(D) CO₂</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。N₂ 約有 5/28＝0.179 mol，莫耳數和體積都比 CO₂ 大。</li>
+<li><strong>(B) 錯誤</strong>。CH₄ 有 5/16＝0.3125 mol，比 CO₂ 多。</li>
+<li><strong>(C) 錯誤</strong>。H₂ 有 5/2＝2.50 mol，反而是四者中體積最大的。</li>
+<li><strong>(D) 正確</strong>。CO₂ 的 5/44≈0.114 mol 最少，符合題目要找最小體積的要求。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　等質量時，n＝m/M 的分母越大，所得莫耳數越小。所以問「最大體積」要找最小的莫耳質量，問「最小體積」要找最大的莫耳質量。先圈最大或最小，再看化學式。</p>
+<p><strong>跟做小例題</strong>　各取 4 g 的 He 和 O₂，He 為 4÷4＝1 mol，O₂ 為 4÷32＝0.125 mol。同溫同壓時，氦氣的體積是氧氣的八倍。</p>
+</div></details></template>
+<template id="question-03-5-1"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>已知 6 L 的 O₂ 質量為 12 g。同溫、同壓下，12 L 的 N₂ 質量為多少 g？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 24 g</li>
+<li>(B) 21 g</li>
+<li>(C) 10.5 g</li>
+<li>(D) 12 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>前半句的 6 L 和 12 g 都屬於氧氣。後半句的 12 L 屬於氮氣，問的是氮氣重幾克。這裡兩個「12」分別是 g 和 L，不能互換。</li>
+<li>按這個順序寫換算式。氧氣克數 → 6 L 的莫耳數 → 12 L 的莫耳數 → 氮氣克數。三個運算分別是除以 32、乘以 12/6、乘以 28。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>先用已知樣品找同溫同壓下「每公升含幾莫耳」。O₂ 的莫耳質量為 32 g/mol，12 g O₂ 含 n＝12/32＝0.375 mol，占 6 L。</li>
+<li>由亞佛加厥定律，定溫定壓時 n 與 V 成正比。12 L 是 6 L 的兩倍，故 12 L N₂ 含 2×0.375＝0.750 mol。</li>
+<li>N₂ 的莫耳質量為 28 g/mol，所以 m＝0.750×28＝21 g。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 21 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。24 g 是將 12 g 直接乘體積比 2，等於沿用氧氣的密度。氮氣在同溫同壓下的密度較低。</li>
+<li><strong>(B) 正確</strong>。先以體積比放大莫耳數，再用 N₂ 的莫耳質量轉回克數，得到 21 g。</li>
+<li><strong>(C) 錯誤</strong>。10.5 g 對應 0.375 mol N₂。的確是 6 L N₂ 的質量，題目則給 12 L。</li>
+<li><strong>(D) 錯誤</strong>。12 g 是已知 6 L 氧氣的質量，尚未依體積比及兩種氣體的莫耳質量換算。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用已知氣體的莫耳質量把克數變成莫耳數，再用體積比換算另一氣體的莫耳數，最後用另一氣體的莫耳質量換回克數。</p>
+<p><strong>跟做小例題</strong>　10 L CO₂ 重 4.4 g，含 4.4÷44＝0.10 mol。同溫同壓下，20 L O₂ 含 0.10×(20÷10)＝0.20 mol，質量是 0.20×32＝6.4 g。第一步用 CO₂ 的 44，最後一步用 O₂ 的 32。</p>
+</div></details></template>
+<template id="question-03-5-2"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>已知 4 L 的 CO₂ 質量為 8.8 g。同溫、同壓下，20 L 的 H₂ 質量為多少 g？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.4 g</li>
+<li>(B) 44 g</li>
+<li>(C) 2 g</li>
+<li>(D) 4.4 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>8.8 g 指的是 4 L CO₂ 的質量。題目問的對象換成 H₂，體積也改成 20 L，因此體積比例和每莫耳質量都會用到。</li>
+<li>可以先把「4 L 含多少 mol」算出來，再用 20÷4 得到倍數 5。最後確認你手上的結果仍是 mol，要再乘以 2 g/mol 才變成 g。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>已知 4 L CO₂ 的質量為 8.8 g，且 M(CO₂)＝44 g/mol，故 4 L 含 8.8/44＝0.20 mol。</li>
+<li>同溫、同壓下，20 L 是 4 L 的 5 倍，故 20 L H₂ 含 0.20×5＝1.00 mol。</li>
+<li>分子 H₂ 由兩個氫原子組成，M(H₂)＝2 g/mol。質量是 1.00×2＝2 g。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 2 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0.4 g 是 0.20 mol H₂ 的質量，只對應到 4 L，少乘 20/4＝5。</li>
+<li><strong>(B) 錯誤</strong>。44 g 是把 8.8 g 直接放大五倍，等於算 20 L CO₂ 的質量。</li>
+<li><strong>(C) 正確</strong>。20 L 氫氣含 1.00 mol，乘 2 g/mol 得 2 g。</li>
+<li><strong>(D) 錯誤</strong>。4.4 g 換成氫氣莫耳數是 2.2 mol。依題目已知的同溫同壓關係，20 L 只對應 1.00 mol。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用已知氣體的莫耳質量把克數變成莫耳數，再用體積比換算另一氣體的莫耳數，最後用另一氣體的莫耳質量換回克數。</p>
+<p><strong>跟做小例題</strong>　10 L CO₂ 重 4.4 g，含 4.4÷44＝0.10 mol。同溫同壓下，20 L O₂ 含 0.10×(20÷10)＝0.20 mol，質量是 0.20×32＝6.4 g。第一步用 CO₂ 的 44，最後一步用 O₂ 的 32。</p>
+</div></details></template>
+<template id="question-03-5-3"><p class="unit-name">亞佛加厥定律</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>已知 5 L 的 CH₄ 質量為 4 g。同溫、同壓下，15 L 的 O₂ 質量為多少 g？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 48 g</li>
+<li>(B) 24 g</li>
+<li>(C) 12 g</li>
+<li>(D) 8 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>4 g、5 L 描述的是甲烷 CH₄。15 L 描述的是氧氣 O₂，所求為氧氣的克數。</li>
+<li>將式子按順序寫成 (4÷16)×(15÷5)×32。兩個括號可以先分別算成 1/4 與 3。前半段得到 3/4 mol，最後只要求 32 g 的四分之三。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>5 L CH₄ 含 4 g÷16 g/mol＝0.25 mol。這建立了同溫同壓時 5 L 對應 0.25 mol 的基準。</li>
+<li>15 L 是 5 L 的三倍，故同溫同壓下 15 L O₂ 含 0.75 mol。</li>
+<li>O₂ 的莫耳質量為 32 g/mol，因此 0.75 mol O₂ 的質量是 0.75×32＝24 g。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 24 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。48 g 氧氣含 1.50 mol，依題目比例應占 30 L，是題目體積的兩倍。</li>
+<li><strong>(B) 正確</strong>。15 L 氧氣含 0.75 mol，乘上氧氣的 32 g/mol 正好得到 24 g。</li>
+<li><strong>(C) 錯誤</strong>。12 g 可由 4×3 得到，但這是保持氣體種類為 CH₄ 時的質量，未換成 O₂。</li>
+<li><strong>(D) 錯誤</strong>。8 g＝0.25 mol O₂，是同溫同壓下 5 L 氧氣的質量，少計了體積放大的部分。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>克數和莫耳數量的是不同事情。</strong> 克數 m 是質量，莫耳數 n 表示有多少粒子。莫耳質量 M 表示「1 mol 有幾克」，單位是 g/mol。n＝m/M，反過來是 m＝n×M。</p>
+<p>例如 1 mol H₂ 約重 2 g，1 mol O₂ 約重 32 g。H₂ 的下標 ₂ 表示一個分子有兩個氫原子。若取 2 g H₂，就是 2÷2＝1 mol。若改取 2 g O₂，則只有 2÷32＝0.0625 mol。兩份氣體可以一樣重，粒子數卻不同。</p>
+<p><strong>亞佛加厥定律</strong>　在同溫、同壓下，氣體體積與莫耳數成正比。若 1 mol 的氣體占某個容積，2 mol 就占兩倍。這個理想氣體關係對不同種類的氣體也成立。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用已知氣體的莫耳質量把克數變成莫耳數，再用體積比換算另一氣體的莫耳數，最後用另一氣體的莫耳質量換回克數。</p>
+<p><strong>跟做小例題</strong>　10 L CO₂ 重 4.4 g，含 4.4÷44＝0.10 mol。同溫同壓下，20 L O₂ 含 0.10×(20÷10)＝0.20 mol，質量是 0.20×32＝6.4 g。第一步用 CO₂ 的 44，最後一步用 O₂ 的 32。</p>
+</div></details></template>
+<template id="options-03"><option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-04-1-1"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 1-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 300 K 下，三個容積均為 5 L 的容器分別裝入 He、N₂、CO₂，各為 0.50 mol。哪一個容器的氣壓最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 三者相等</li>
+<li>(B) 裝 N₂ 的容器</li>
+<li>(C) 裝 He 的容器</li>
+<li>(D) 裝 CO₂ 的容器</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目中的「各為 0.50 mol」表示三瓶每一瓶都有 0.50 mol。同樣，「容積均為 5 L」表示每一瓶都是 5 L。</li>
+<li>把每瓶的 n、T、V 列出來。若三欄完全相同，代入 P＝nRT/V 的算式也完全相同，不必從分子名字猜。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>由 PV＝nRT 整理成 P＝nRT/V。比較三個容器時，需要核對 n、T、V，R 對理想氣體是同一常數。</li>
+<li>三個容器各有 0.50 mol、同為 300 K，且容積都是 5 L。因此每個容器的 nT/V 都是 0.50×300/5＝30 mol·K/L。</li>
+<li>用 R＝0.082 atm·L/(mol·K) 代入，每個容器的氣壓都是 30×0.082＝2.46 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 三者相等</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。三者的 n、T、V 完全一致，代入方程式所得氣壓相等。</li>
+<li><strong>(B) 錯誤</strong>。裝 N₂ 的容器沒有較多的莫耳數或較高的溫度，氣壓同為 2.46 atm。</li>
+<li><strong>(C) 錯誤</strong>。He 較輕，同溫下其平均速率較快，但理想氣體壓力已由 n、T、V 決定，不能單憑粒子快慢判定誰最大。</li>
+<li><strong>(D) 錯誤</strong>。CO₂ 的莫耳質量較大，0.50 mol 的質量較大，但質量差異不使理想氣體壓力增加。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　從 P＝nRT/V 看出，在容積相同的情況下，溫度也相同就比 n，莫耳數也相同就比 T。兩者都相同，氣壓就相同。</p>
+<p><strong>跟做小例題</strong>　在 300 K 的兩個 5 L 容器中，一瓶有 1 mol，另一瓶有 2 mol。因 R、T、V 一樣，兩瓶壓力比是 1：2。</p>
+</div></details></template>
+<template id="question-04-1-2"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 1-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>三個容積均為 10 L 的容器維持在 300 K，分別裝有 1 mol He、2 mol N₂、3 mol CO₂。哪一個容器的氣壓最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 三者相等</li>
+<li>(B) 裝 N₂ 的容器</li>
+<li>(C) 裝 He 的容器</li>
+<li>(D) 裝 CO₂ 的容器</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>三瓶都是 10 L、300 K。He、N₂、CO₂ 各自的莫耳數卻是 1、2、3 mol。題目要比較的是壓力大小。</li>
+<li>先把共同的 RT/V 視為固定的「每 1 mol 貢獻的壓力」。因而 1 mol 乘 1 次，2 mol 乘 2 次，3 mol 乘 3 次。這樣能直接排出順序。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>三個容器的溫度都為 300 K，容積都為 10 L。P＝(RT/V)n，括號內的因子對三者相同。</li>
+<li>題目直接給出氣體莫耳數。He 有 1 mol，N₂ 有 2 mol，CO₂ 有 3 mol，所以 P(He)：P(N₂)：P(CO₂)＝1：2：3。</li>
+<li>用 R＝0.082 驗算，每莫耳貢獻 0.082×300/10＝2.46 atm。三瓶依序是 2.46、4.92、7.38 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 裝 CO₂ 的容器</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。三個容器的 n 不相同。僅有同溫、同體積，無法得到同壓。</li>
+<li><strong>(B) 錯誤</strong>。N₂ 有 2 mol，壓力居中，低於裝 3 mol CO₂ 的容器。</li>
+<li><strong>(C) 錯誤</strong>。He 只有 1 mol，氣壓是三者中最低。</li>
+<li><strong>(D) 正確</strong>。CO₂ 的莫耳數為三者最多，同溫同體積時壓力最大。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　從 P＝nRT/V 看出，在容積相同的情況下，溫度也相同就比 n，莫耳數也相同就比 T。兩者都相同，氣壓就相同。</p>
+<p><strong>跟做小例題</strong>　在 300 K 的兩個 5 L 容器中，一瓶有 1 mol，另一瓶有 2 mol。因 R、T、V 一樣，兩瓶壓力比是 1：2。</p>
+</div></details></template>
+<template id="question-04-1-3"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 1-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>三個容積相同的容器各裝入 1 mol 理想氣體。氦氣在 250 K，氧氣在 300 K，氮氣在 400 K。哪一個容器的氣壓最大？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 三者相等</li>
+<li>(B) 裝氧氣的容器</li>
+<li>(C) 裝氦氣的容器</li>
+<li>(D) 裝氮氣的容器</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>三瓶的容積相同且各有 1 mol，三種溫度已經用 K 寫出。這題只要判斷最大壓力屬於哪瓶。</li>
+<li>若不知道三瓶容積的確切數字，也可用同一個 V 代表。兩個壓力相比時，分母的 V 會約掉，留下溫度比。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>三個容器裝相同莫耳數，容器容積又都一樣。將 P＝nRT/V 的 nR/V 視為相同因子，得 P 與 T 成正比。</li>
+<li>溫度已是開爾文，不能再加 273。依 He、O₂、N₂ 排列，絕對溫度為 250、300、400 K。</li>
+<li>氣壓比依序為 250：300：400＝5：6：8。容器體積的數值不必知道，就能確定 N₂ 的氣壓最大。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 裝氮氣的容器</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。莫耳數和容積雖相同，溫度不同會造成不同氣壓。</li>
+<li><strong>(B) 錯誤</strong>。氧氣為 300 K，壓力比為 6，位於中間。</li>
+<li><strong>(C) 錯誤</strong>。氦氣為 250 K，壓力比為 5，是最小值。</li>
+<li><strong>(D) 正確</strong>。氮氣為 400 K，絕對溫度最高，因此其容器壓力最大。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 1 題的變化</h3>
+<p><strong>這組先練什麼</strong>　從 P＝nRT/V 看出，在容積相同的情況下，溫度也相同就比 n，莫耳數也相同就比 T。兩者都相同，氣壓就相同。</p>
+<p><strong>跟做小例題</strong>　在 300 K 的兩個 5 L 容器中，一瓶有 1 mol，另一瓶有 2 mol。因 R、T、V 一樣，兩瓶壓力比是 1：2。</p>
+</div></details></template>
+<template id="question-04-3-1"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 PV＝nRT 中，若 P 用 atm、V 用 L、n 用 mol、T 用 K，則 R 的單位為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) atm·L/(mol·K)</li>
+<li>(B) mol·K/(atm·L)</li>
+<li>(C) atm·mol/(L·K)</li>
+<li>(D) L·K/(atm·mol)</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目問的是 R 的「單位」，因此只需要知道 P、V、n、T 的單位，不必知道每一項的數值。</li>
+<li>在 PV＝nRT 左右兩側同除 nT。左側變成 PV/(nT)，右側的 nT 約掉只剩 R。照這個分子和分母的位置放單位。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>以代數把氣體常數單獨移出。由 PV＝nRT 得 R＝PV/(nT)。</li>
+<li>分子 PV 的單位是 atm·L，分母 nT 的單位是 mol·K，因此 R 以 atm·L/(mol·K) 表示。</li>
+<li>反向核對單位。將 R 乘上 mol 及 K，mol、K 約掉，結果是 atm·L，和等號左側的 PV 一致。</li>
+</ol>
+<p class="answer"><strong>正解　(A) atm·L/(mol·K)</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。分子為壓力乘體積，分母為莫耳數乘絕對溫度，約分後量綱正確。</li>
+<li><strong>(B) 錯誤</strong>。mol·K/(atm·L) 是 R 單位的倒數，對應 nT/(PV)。</li>
+<li><strong>(C) 錯誤</strong>。atm·mol/(L·K) 把 mol 放到了分子、L 放到了分母，乘回 nT 後不會得到 atm·L。</li>
+<li><strong>(D) 錯誤</strong>。L·K/(atm·mol) 把壓力放在分母、溫度放在分子，與 R＝PV/(nT) 的位置相反。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　由 PV＝nRT 得 R＝PV/(nT)。壓力與體積的單位在分子，mol 與 K 在分母。換單位時，把要替換的原單位放到換算因子的反側，才能約掉。</p>
+<p><strong>跟做小例題</strong>　用 kPa 與 L 時，R 的單位是 kPa·L/(mol·K)。如果分子是 Pa·m³，換成 SI 基本關係會得到 (N/m²)×m³＝N·m＝J。因此分子也可寫成 J。</p>
+</div></details></template>
+<template id="question-04-3-2"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>以 SI 單位代入 PV＝nRT 時，P 用 Pa，V 用 m³。若 1 Pa·m³＝1 J，則 R 應使用哪個單位？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) J·K/mol</li>
+<li>(B) J/(mol·K)</li>
+<li>(C) J·mol/K</li>
+<li>(D) mol·K/J</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>壓力單位 Pa 和體積單位 m³ 相乘，題目已告訴你可以用 J 表示。接下來只要決定 mol、K 要放在分子還是分母。</li>
+<li>用反算找錯。若選 J/(mol·K)，乘上 n 的 mol 和 T 的 K，兩個單位剛好被消掉，留下 PV 所需的 J。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>從 R＝PV/(nT) 出發。SI 中 P 的單位是 Pa，V 的單位是 m³，n 的單位為 mol，T 的單位為 K。</li>
+<li>題目給 1 Pa·m³＝1 J，所以分子 PV 的單位可寫成 J。</li>
+<li>分母為 mol·K，得 R 的 SI 單位 J/(mol·K)。也可寫為 J·mol⁻¹·K⁻¹。</li>
+</ol>
+<p class="answer"><strong>正解　(B) J/(mol·K)</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。此式把 K 放在分子，但溫度 T 位在 R＝PV/(nT) 的分母。</li>
+<li><strong>(B) 正確</strong>。Pa·m³ 約換成 J 後，仍須除以物質的量與絕對溫度，故 J/(mol·K) 正確。</li>
+<li><strong>(C) 錯誤</strong>。mol 應在分母。乘上 n 後，這個選項會增加 mol 因子，無法與 PV 的 J 相等。</li>
+<li><strong>(D) 錯誤</strong>。mol·K/J 是正確單位的倒數，代表 nT/(PV) 的單位。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　由 PV＝nRT 得 R＝PV/(nT)。壓力與體積的單位在分子，mol 與 K 在分母。換單位時，把要替換的原單位放到換算因子的反側，才能約掉。</p>
+<p><strong>跟做小例題</strong>　用 kPa 與 L 時，R 的單位是 kPa·L/(mol·K)。如果分子是 Pa·m³，換成 SI 基本關係會得到 (N/m²)×m³＝N·m＝J。因此分子也可寫成 J。</p>
+</div></details></template>
+<template id="question-04-3-3"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>已知 R＝0.0821 atm·L/(mol·K)。若把壓力單位改成 mmHg，R 約為多少 mmHg·L/(mol·K)？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 6.24 mmHg·L/(mol·K)</li>
+<li>(B) 62.4 mmHg·L/(mol·K)</li>
+<li>(C) 624 mmHg·L/(mol·K)</li>
+<li>(D) 0.82 mmHg·L/(mol·K)</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這一題雖然同樣問 R，但要換算的是數值。原式裡的 L、mol、K 都保留，只需要把分子的 atm 換成 mmHg。</li>
+<li>把 0.0821 atm·L/(mol·K) 乘上 760 mmHg/atm。寫出這個換算因子的單位，可以看出兩個 atm 會相消，避免用成 0.0821÷760。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>本題已另外指定 R＝0.0821 atm·L/(mol·K)，應使用 0.0821。體積、溫度及莫耳數的單位都不改，只有 atm 要換成 mmHg。</li>
+<li>使用換算因子 760 mmHg / 1 atm。R 的 atm 在分子，乘上此因子後 atm 恰好約掉。</li>
+<li>0.0821×760＝62.396，約為 62.4 mmHg·L/(mol·K)。同一個壓力用 mmHg 表示時數字較大，R 的數值也隨之放大。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 62.4 mmHg·L/(mol·K)</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。6.24 約為正確量值的十分之一，等同把換算因子少乘一個 10。</li>
+<li><strong>(B) 正確</strong>。0.0821×760 約為 62.4，而且得到題目要求的單位。</li>
+<li><strong>(C) 錯誤</strong>。624 約為正確值的十倍。1 atm 是 760 mmHg，無須額外再乘 10。</li>
+<li><strong>(D) 錯誤</strong>。0.82 只比原數值大約十倍。將 atm 換成 mmHg 要放大 760 倍。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　由 PV＝nRT 得 R＝PV/(nT)。壓力與體積的單位在分子，mol 與 K 在分母。換單位時，把要替換的原單位放到換算因子的反側，才能約掉。</p>
+<p><strong>跟做小例題</strong>　用 kPa 與 L 時，R 的單位是 kPa·L/(mol·K)。如果分子是 Pa·m³，換成 SI 基本關係會得到 (N/m²)×m³＝N·m＝J。因此分子也可寫成 J。</p>
+</div></details></template>
+<template id="question-04-4-1"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 4-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>依下表的資料，理想氣體 A 與 B 的壓力比 P(A)：P(B) 為何？</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>氣體</th>
+<th style="text-align:center">體積 (L)</th>
+<th style="text-align:center">莫耳數 (mol)</th>
+<th style="text-align:center">溫度 (℃)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">27</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">127</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1：2</li>
+<li>(B) 4：3</li>
+<li>(C) 1：1</li>
+<li>(D) 3：4</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>先讀 A 那一列，再讀 B 那一列。A 的 T 用 27 ℃換算，B 用 127 ℃換算。題目指定 P(A) 在前。</li>
+<li>可先各算每公升有幾莫耳。A 為 1÷4，B 為 2÷8，兩個濃度相同。這個觀察可以預先判斷壓力較大的會是絕對溫度較高的一邊。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>找出每個欄位對應的物理量。氣體 A 為 4 L、1 mol、27 ℃，氣體 B 為 8 L、2 mol、127 ℃。先換成 T(A)＝300 K、T(B)＝400 K。</li>
+<li>由 P＝nRT/V，算壓力比時可把共同的 R 約掉。A 的 nT/V＝1×300/4＝75，B 的 nT/V＝2×400/8＝100。</li>
+<li>因此 P(A)：P(B)＝75：100＝3：4。也可注意兩者 n/V 都是 0.25 mol/L，所以此題的壓力比等於 300：400。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 3：4</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。1：2 只符合莫耳數比，未同時考量兩份氣體的體積及溫度。</li>
+<li><strong>(B) 錯誤</strong>。4：3 是 B 對 A 的壓力比。題目要的是 A 對 B。</li>
+<li><strong>(C) 錯誤</strong>。兩者的 n/V 雖相同，但 B 的絕對溫度較高，因此壓力不相等。</li>
+<li><strong>(D) 正確</strong>。使用開爾文溫度後，75：100 正確化簡為 3：4。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　遇到表格時，依 A、B 各自算出 n×T÷V，再按題目指定的 A：B 排列。R 是兩者共有的乘數，可以約掉。</p>
+<p><strong>跟做小例題</strong>　假設 A 為 2 mol、300 K、5 L，B 為 1 mol、300 K、3 L。A 的 nT/V 是 2×300÷5＝120，B 是 1×300÷3＝100。壓力比為 120：100，也就是 6：5。</p>
+</div></details></template>
+<template id="question-04-4-2"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 4-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>依下表的資料，理想氣體 A 與 B 的壓力比 P(A)：P(B) 為何？</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>氣體</th>
+<th style="text-align:center">體積 (L)</th>
+<th style="text-align:center">莫耳數 (mol)</th>
+<th style="text-align:center">溫度 (K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">400</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">300</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 5：3</li>
+<li>(B) 3：5</li>
+<li>(C) 5：2</li>
+<li>(D) 4：3</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這張表最後一欄標的是 K。把 A 的 400、B 的 300 原樣代入。A 的容積 2 L、B 的 5 L，分母要各自使用。</li>
+<li>先在兩張草稿列分別填 A＝1×400÷2、B＝2×300÷5。算完再寫成 A：B。兩個數化簡時要除以相同的數，不能只除其中一邊。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>表中的溫度已用 K 表示。A 的資料為 2 L、1 mol、400 K，B 為 5 L、2 mol、300 K。</li>
+<li>A 的 P/R＝1×400/2＝200 mol·K/L。B 的 P/R＝2×300/5＝120 mol·K/L。</li>
+<li>壓力比為 200：120，兩邊除以 40，得到 5：3。雖然 A 的總莫耳數較少，但其 n/V 較大，溫度也較高。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 5：3</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。正確使用 n、T、V 算得 200：120，再化簡為 5：3。</li>
+<li><strong>(B) 錯誤</strong>。對調了比值順序。3：5 表示 P(B)：P(A)。</li>
+<li><strong>(C) 錯誤</strong>。5：2 是將原體積反比單獨取出來，暗中假定兩者 nT 一樣。本題 A 的 nT 為 400，B 為 600。</li>
+<li><strong>(D) 錯誤</strong>。4：3 等於溫度比 400：300，但 A 與 B 的 n/V 分別為 0.50、0.40 mol/L，也須納入。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　遇到表格時，依 A、B 各自算出 n×T÷V，再按題目指定的 A：B 排列。R 是兩者共有的乘數，可以約掉。</p>
+<p><strong>跟做小例題</strong>　假設 A 為 2 mol、300 K、5 L，B 為 1 mol、300 K、3 L。A 的 nT/V 是 2×300÷5＝120，B 是 1×300÷3＝100。壓力比為 120：100，也就是 6：5。</p>
+</div></details></template>
+<template id="question-04-4-3"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 4-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>依下表的資料，理想氣體 A 與 B 的壓力比 P(A)：P(B) 為何？</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>氣體</th>
+<th style="text-align:center">體積 (L)</th>
+<th style="text-align:center">莫耳數 (mol)</th>
+<th style="text-align:center">溫度 (℃)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">27</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">177</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1：1</li>
+<li>(B) 2：3</li>
+<li>(C) 2：1</li>
+<li>(D) 3：2</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>A 有較多莫耳數，也有較大容積。B 的絕對溫度較高。這些因素同時存在，不能看其中任何一個數字就決定壓力誰較大。</li>
+<li>代入前可先取每公升的莫耳數。A 為 3/6＝1/2 mol/L，B 為 1/3 mol/L。分別乘上相應的 K 數，直接看兩項結果是否不同。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>A 為 6 L、3 mol、27 ℃即 300 K。B 為 3 L、1 mol、177 ℃即 450 K。</li>
+<li>分別取 nT/V。A 為 3×300/6＝150 mol·K/L，B 為 1×450/3＝150 mol·K/L。</li>
+<li>A 的單位體積莫耳數較高，B 的絕對溫度較高，兩個效應恰好抵銷。故 P(A)＝P(B)，用 R＝0.082 亦可算得各 12.3 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 1：1</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。A、B 的 nT/V 都等於 150，故壓力比是 1：1。</li>
+<li><strong>(B) 錯誤</strong>。2：3 是絕對溫度比 300：450，尚未乘上 3：2 的莫耳濃度比。</li>
+<li><strong>(C) 錯誤</strong>。2：1 不是本題的壓力比。A 的體積雖為 B 的兩倍，但體積在分母，且 n、T 也有差異。</li>
+<li><strong>(D) 錯誤</strong>。3：2 是 A、B 的 n/V 比值 (3/6)：(1/3)。B 的溫度較高，使最後的壓力相等。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　遇到表格時，依 A、B 各自算出 n×T÷V，再按題目指定的 A：B 排列。R 是兩者共有的乘數，可以約掉。</p>
+<p><strong>跟做小例題</strong>　假設 A 為 2 mol、300 K、5 L，B 為 1 mol、300 K、3 L。A 的 nT/V 是 2×300÷5＝120，B 是 1×300÷3＝100。壓力比為 120：100，也就是 6：5。</p>
+</div></details></template>
+<template id="question-04-5-1"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>一剛性密閉容器內的氣體在 27 ℃時壓力為 75 kPa。若容器的最高容許壓力為 100 kPa，溫度最高可升至多少 ℃？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 36 ℃</li>
+<li>(B) 127 ℃</li>
+<li>(C) 100 ℃</li>
+<li>(D) 400 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>容器的最高容許壓力是 100 kPa。你要找的是壓力剛好到這個上限時的攝氏溫度。</li>
+<li>把 75 kPa 放前、100 kPa 放後，表示壓力增加到 100/75＝4/3 倍。把這個比乘在 300 K 上。算出來仍是 K，最後要減 273。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>容器剛性，體積固定。容器密閉，氣體莫耳數固定。由 P＝(nR/V)T 得 P₁/T₁＝P₂/T₂。</li>
+<li>27 ℃換成 300 K。壓力由 75 kPa 達到最高容許的 100 kPa，故相應絕對溫度 T₂＝300×(100/75)＝400 K。</li>
+<li>題目要攝氏溫度，400−273＝127 ℃。在固定容積、固定莫耳數下，再升高溫度就會使壓力超過 100 kPa。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 127 ℃</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。36 ℃是用 27×100/75 得到的。氣壓和絕對溫度成正比，不能直接乘攝氏溫度。</li>
+<li><strong>(B) 正確</strong>。400 K 換為 127 ℃，同時滿足壓力上限與題目指定的單位。</li>
+<li><strong>(C) 錯誤</strong>。100 是最高容許壓力的 kPa 數值，不是溫度。若溫度為 100 ℃即 373 K，壓力仍只有 75×373/300＝93.25 kPa。</li>
+<li><strong>(D) 錯誤</strong>。400 是開爾文數值。若當成 400 ℃，絕對溫度會是 673 K，壓力已超標。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　「剛性」固定 V，「密閉」固定 n。將方程式改寫成 P/T＝nR/V，右邊不變，因此壓力增加幾倍，開爾文溫度也增加幾倍。</p>
+<p><strong>跟做小例題</strong>　定容、定量的氣體一開始為 300 K、100 kPa。達到 120 kPa 時，末溫為 300×120÷100＝360 K。若問攝氏溫度，最後再做 360−273＝87 ℃。</p>
+</div></details></template>
+<template id="question-04-5-2"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>一剛性密閉容器內的氣體在 47 ℃時壓力為 2 atm。若容器的最高容許壓力為 3 atm，溫度最高可升至多少 ℃？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 207 ℃</li>
+<li>(B) 480 ℃</li>
+<li>(C) 160 ℃</li>
+<li>(D) 70.5 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>原狀態為 47 ℃、2 atm，末態為某溫度、3 atm。因容器沒有變大，容器壓力增加表示溫度也增加。</li>
+<li>3/2＝1.5，代表變為原來的 150%，也就是比原來增加 50%。乘的是原來的 320 K。算完後可用「原攝氏加上相同的溫差」做交叉驗算。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>剛性、密閉表示 V、n 固定。壓力須與開爾文溫度同比例變化。</li>
+<li>初溫 47 ℃＝320 K。由 2 atm 升至可容許的 3 atm，是 3/2 倍，所以 T₂＝320×3/2＝480 K。</li>
+<li>480 K 減去 273 得 207 ℃。將 207 ℃換回 480 K 再計算 P＝2×480/320，可驗得恰為 3 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 207 ℃</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。207 ℃正是 480 K 換成的攝氏溫度。</li>
+<li><strong>(B) 錯誤</strong>。480 是中間算得的開爾文數值，若照題意寫成 480 ℃就不正確。</li>
+<li><strong>(C) 錯誤</strong>。160 反映 320 K×0.5 的溫度增加量，不能當成末溫。攝氏初溫 47 ℃加上 160 度才得到 207 ℃。</li>
+<li><strong>(D) 錯誤</strong>。70.5 ℃是把 47 ℃直接乘 3/2。計算比例時須使用 320 K。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　「剛性」固定 V，「密閉」固定 n。將方程式改寫成 P/T＝nR/V，右邊不變，因此壓力增加幾倍，開爾文溫度也增加幾倍。</p>
+<p><strong>跟做小例題</strong>　定容、定量的氣體一開始為 300 K、100 kPa。達到 120 kPa 時，末溫為 300×120÷100＝360 K。若問攝氏溫度，最後再做 360−273＝87 ℃。</p>
+</div></details></template>
+<template id="question-04-5-3"><p class="unit-name">理想氣體方程式</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>一剛性密閉容器內的氣體在 7 ℃時壓力為 240 kPa。若容器的最高容許壓力為 360 kPa，溫度最高可升至多少 ℃？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 140 ℃</li>
+<li>(B) 10.5 ℃</li>
+<li>(C) 147 ℃</li>
+<li>(D) 420 ℃</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>原壓力 240 kPa，上限 360 kPa。題目要「最高可升至」的溫度，而「能再升高多少度」則只是在問溫差。</li>
+<li>可以把 360 kPa 看成 240 kPa 加上另一半的 120 kPa。原本的絕對溫度也增加一半。若你算到增加量，還需加回起始的攝氏溫度。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>取剛性密閉容器中同一份氣體，使用 P₁/T₁＝P₂/T₂。由於兩個壓力值都用 kPa，壓力比可直接相除，無須先換成 atm。</li>
+<li>7 ℃換為 280 K。最高容許壓力與原壓力的比值是 360/240＝1.5，故 T₂＝280×1.5＝420 K。</li>
+<li>420−273＝147 ℃。另一種算法是溫度增加 280×50%＝140 K，攝氏溫度也增加 140 度，所以由 7 ℃升至 147 ℃。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 147 ℃</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。140 是本題的溫度增加量，題目問的是加熱後的最高攝氏溫度。</li>
+<li><strong>(B) 錯誤</strong>。10.5 ℃來自 7×1.5，錯把攝氏零度當成溫度比例的零點。</li>
+<li><strong>(C) 正確</strong>。147 ℃對應 420 K，使容器內壓力恰好達到 360 kPa。</li>
+<li><strong>(D) 錯誤</strong>。420 的單位是 K。題目要求 ℃，還需要減去 273。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>理想氣體方程式把四個量放在一起。</strong> PV＝nRT，其中 R 是氣體常數。若要找壓力，兩邊同除以 V 得 P＝nRT/V。當其他量不變時，n 或 T 增加會使 P 增加，V 增加會使 P 降低。</p>
+<p><strong>要讓單位配合 R。</strong> 本題卷常用 R＝0.082 atm·L/(mol·K)。用這個數值時，P 用 atm、V 用 L、n 用 mol、T 用 K。如果正在做同單位的壓力比或體積比，單位相除會消去，未必須換成 atm 或 L。</p>
+<p><strong>先把兩個狀態分開。</strong> 有些題是同一容器加熱，同時改變 T 和 P。有些題是不同容器比較，V、n 和 T 都可能不同。先各自寫成一列，再決定哪些可以約掉。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　「剛性」固定 V，「密閉」固定 n。將方程式改寫成 P/T＝nR/V，右邊不變，因此壓力增加幾倍，開爾文溫度也增加幾倍。</p>
+<p><strong>跟做小例題</strong>　定容、定量的氣體一開始為 300 K、100 kPa。達到 120 kPa 時，末溫為 300×120÷100＝360 K。若問攝氏溫度，最後再做 360−273＝87 ℃。</p>
+</div></details></template>
+<template id="options-04"><option value="1-1">第 1-1 題</option>
+<option value="1-2">第 1-2 題</option>
+<option value="1-3">第 1-3 題</option>
+<option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option>
+<option value="4-1">第 4-1 題</option>
+<option value="4-2">第 4-2 題</option>
+<option value="4-3">第 4-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-05-3-1"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>一瓶混合氣體的總壓為 5 atm，其中氧氣的分壓為 1.25 atm。氧氣的莫耳分率為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.12</li>
+<li>(B) 0.25</li>
+<li>(C) 0.40</li>
+<li>(D) 0.75</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>5 atm 是整瓶的總壓，1.25 atm 是其中氧氣所占的一部分。所求「莫耳分率」是比例，所以答案要寫成沒有單位的數字。</li>
+<li>可先想 1.25 atm 要加幾次才能成為 5 atm。1.25×4＝5，因此氧氣所占比例是 1/4。用小數表示就是 0.25。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>道耳頓分壓定律給出 P總＝P₁＋P₂＋⋯。同一容器中的各成分共享相同體積和溫度，所以 P氧/P總＝n氧/n總＝x氧。</li>
+<li>題目給氧氣分壓 1.25 atm、總壓 5 atm，二者單位相同，直接相除。x氧＝1.25/5＝0.25。</li>
+<li>莫耳分率沒有單位。用結果反推，0.25×5 atm＝1.25 atm，與已知相符。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 0.25</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0.12 對應的氧分壓只有 0.60 atm。</li>
+<li><strong>(B) 正確</strong>。0.25×5 atm＝1.25 atm，正好是題目給的氧分壓。</li>
+<li><strong>(C) 錯誤</strong>。0.40 對應氧分壓 2.00 atm，高於題給的 1.25 atm。</li>
+<li><strong>(D) 錯誤</strong>。0.75 等於 1−0.25，是其餘氣體合計的莫耳分率。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　已知某成分的分壓與總壓，直接用分壓÷總壓。兩個壓力先確認用相同單位，除完後就沒有單位。若答案大於 1，要檢查除數是否放反。</p>
+<p><strong>跟做小例題</strong>　總壓為 8 atm，氧氣分壓為 2 atm，氧的莫耳分率就是 2÷8＝0.25，也可表示成 25%。</p>
+</div></details></template>
+<template id="question-05-3-2"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>一瓶混合氣體的總壓為 760 mmHg，其中氮氣的分壓為 570 mmHg。氮氣的莫耳分率為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.80</li>
+<li>(B) 0.25</li>
+<li>(C) 0.57</li>
+<li>(D) 0.75</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>570 mmHg 是氮氣的分壓，760 mmHg 是混合氣體總壓。這題的兩個數字已經都是 mmHg，可以直接算比值。</li>
+<li>570/760 可以約成 57/76。還可以將分子分母同除以 19，得到 3/4。題目問的是氮氣占多少，分子仍放氮氣的讀數。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>對同一瓶混合氣體，P氮＝n氮RT/V，而 P總＝n總RT/V。兩式相除後，RT/V 抵銷，得到 x氮＝P氮/P總。</li>
+<li>把 570 mmHg 除以 760 mmHg，得 570/760＝3/4＝0.75。兩者同為 mmHg，無須換成 atm。</li>
+<li>其餘氣體的分壓總和是 760−570＝190 mmHg。190/760＝0.25，和氮氣的 0.75 相加為 1。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 0.75</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0.80 會使氮氣分壓等於 608 mmHg。</li>
+<li><strong>(B) 錯誤</strong>。0.25 是其餘氣體的總莫耳分率，對應 190 mmHg。</li>
+<li><strong>(C) 錯誤</strong>。0.57 等於 570/1000，但題目的總壓是 760 mmHg。</li>
+<li><strong>(D) 正確</strong>。0.75×760 mmHg＝570 mmHg，符合氮氣分壓。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　已知某成分的分壓與總壓，直接用分壓÷總壓。兩個壓力先確認用相同單位，除完後就沒有單位。若答案大於 1，要檢查除數是否放反。</p>
+<p><strong>跟做小例題</strong>　總壓為 8 atm，氧氣分壓為 2 atm，氧的莫耳分率就是 2÷8＝0.25，也可表示成 25%。</p>
+</div></details></template>
+<template id="question-05-3-3"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>一瓶混合氣體的總壓為 300 kPa，其中氦氣的分壓為 45 kPa。氦氣的莫耳分率為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.15</li>
+<li>(B) 0.30</li>
+<li>(C) 0.85</li>
+<li>(D) 0.05</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>氦氣分壓為 45 kPa，全部氣體合計為 300 kPa。題目問氦氣占全部莫耳數的比例，先把部分寫在上、全部寫在下。</li>
+<li>為了容易算百分率，將 45/300 的上下同除以 3，得到 15/100。15/100 可以寫成 15% 或 0.15，兩者都是同一個比例。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>莫耳分率是某成分的莫耳數占全部氣體的比例。同溫、同容積的理想混合氣體，這個比例也等於分壓占總壓的比例。</li>
+<li>氦氣分壓 45 kPa，總壓 300 kPa。x氦＝45/300＝0.15，亦即混合氣體中 15% 的莫耳數是氦氣。</li>
+<li>可用互補量驗算。其餘成分的分壓為 255 kPa，255/300＝0.85，兩者莫耳分率相加為 1。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 0.15</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。0.15×300 kPa＝45 kPa，符合題給值。</li>
+<li><strong>(B) 錯誤</strong>。0.30×300 kPa＝90 kPa，是題給氦分壓的兩倍。</li>
+<li><strong>(C) 錯誤</strong>。0.85 對應 255 kPa，表示其餘成分合計的比例。</li>
+<li><strong>(D) 錯誤</strong>。0.05 對應 15 kPa，只有題給氦分壓的三分之一。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　已知某成分的分壓與總壓，直接用分壓÷總壓。兩個壓力先確認用相同單位，除完後就沒有單位。若答案大於 1，要檢查除數是否放反。</p>
+<p><strong>跟做小例題</strong>　總壓為 8 atm，氧氣分壓為 2 atm，氧的莫耳分率就是 2÷8＝0.25，也可表示成 25%。</p>
+</div></details></template>
+<template id="question-05-4-1"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 4-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在同一容器中混合 4 g 的 He 與 56 g 的 N₂。若混合後總壓為 900 mmHg，則 N₂ 的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 600 mmHg</li>
+<li>(B) 300 mmHg</li>
+<li>(C) 450 mmHg</li>
+<li>(D) 850 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>4 g 和 56 g 是兩種氣體各自的質量，900 mmHg 才是混合後的總壓。題目問其中氮氣的分壓，須先知道氮氣占全部粒子的比例。</li>
+<li>先把 He 和 N₂ 兩列換成 1 mol 與 2 mol。可以把氣體總量視為三個等大的 1 mol 份量，氮氣占兩份。總壓除以 3 得一份，再乘 2。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>道耳頓定律需要的是莫耳分率，先用 n＝m/M 把兩份質量換成莫耳數。He 的 M＝4 g/mol，所以 4 g He 為 1 mol。N₂ 的 M＝28 g/mol，所以 56 g N₂ 為 2 mol。</li>
+<li>混合後總莫耳數為 1＋2＝3 mol。氮氣的莫耳分率 x氮＝2/3。</li>
+<li>P氮＝x氮P總＝(2/3)×900＝600 mmHg。氦氣分壓是 300 mmHg，相加恰為 900 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 600 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。600 mmHg 正確使用氮氣的莫耳分率 2/3。</li>
+<li><strong>(B) 錯誤</strong>。300 mmHg 是 1 mol 氦氣所貢獻的分壓。</li>
+<li><strong>(C) 錯誤</strong>。450 mmHg 假定兩成分各占一半的莫耳數，但實際為 He 1 mol、N₂ 2 mol。</li>
+<li><strong>(D) 錯誤</strong>。850 mmHg 會要求氮氣占 850/900≈94.4% 的莫耳數，明顯高於 2/3。質量占比也不能直接代替莫耳分率。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　題目若給克數，先把每種氣體的克數除以各自的莫耳質量。加總的是莫耳數，再用指定成分在其中的占比去分配總壓。</p>
+<p><strong>跟做小例題</strong>　4 g He 是 1 mol，32 g O₂ 也是 1 mol。若總壓是 4 atm，兩種氣體各占一半，各有 2 atm 的分壓。</p>
+</div></details></template>
+<template id="question-05-4-2"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 4-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在同一容器中混合 32 g 的 O₂ 與 22 g 的 CO₂。若混合後總壓為 1.5 atm，則 CO₂ 的分壓為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1 atm</li>
+<li>(B) 0.5 atm</li>
+<li>(C) 0.75 atm</li>
+<li>(D) 0.3 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>裝在容器中的 32 g O₂ 和 22 g CO₂，分別要除以 32 g/mol 和 44 g/mol。題目最後指定 CO₂，所以最後選的是二氧化碳那一列。</li>
+<li>換算後用 0.50 mol 作為一份。O₂ 有兩份，CO₂ 有一份，所以共三份。用總壓 1.5 atm 除以 3，即可只取 CO₂ 的一份。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>O₂ 的莫耳質量是 32 g/mol，32 g O₂ 為 1.00 mol。CO₂ 的莫耳質量是 12＋2×16＝44 g/mol，22 g CO₂ 為 0.50 mol。</li>
+<li>總莫耳數為 1.00＋0.50＝1.50 mol。CO₂ 的莫耳分率為 0.50/1.50＝1/3。</li>
+<li>混合後的總壓為 1.5 atm，故 P(CO₂)＝1.5×1/3＝0.5 atm。其餘 1.0 atm 由 O₂ 貢獻。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 0.5 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。1 atm 是 O₂ 分壓，對應的莫耳分率為 2/3。</li>
+<li><strong>(B) 正確</strong>。0.5 atm 是 1.5 atm 的三分之一，符合 CO₂ 的莫耳分率。</li>
+<li><strong>(C) 錯誤</strong>。0.75 atm 相當於兩種氣體平均分擔總壓，要有相等莫耳數才會成立。</li>
+<li><strong>(D) 錯誤</strong>。0.3 atm 只占總壓的 1/5。本題 CO₂ 有 0.50 mol，占 1.50 mol 的 1/3。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　題目若給克數，先把每種氣體的克數除以各自的莫耳質量。加總的是莫耳數，再用指定成分在其中的占比去分配總壓。</p>
+<p><strong>跟做小例題</strong>　4 g He 是 1 mol，32 g O₂ 也是 1 mol。若總壓是 4 atm，兩種氣體各占一半，各有 2 atm 的分壓。</p>
+</div></details></template>
+<template id="question-05-4-3"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 4-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在同一容器中混合 40 g 的 Ar 與 10 g 的 Ne。若混合後總壓為 300 kPa，則 Ne 的分壓為多少 kPa？（Ar 和 Ne 的莫耳質量分別為 40 和 20 g/mol）</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 100 kPa</li>
+<li>(B) 200 kPa</li>
+<li>(C) 150 kPa</li>
+<li>(D) 60 kPa</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>Ar 的質量為 40 g，每莫耳也重 40 g。Ne 的質量為 10 g，每莫耳重 20 g。把各自的「樣品質量」和「每莫耳質量」配成同一列。</li>
+<li>氬氣雖然比氖氣重四倍，但前者每莫耳也比較重，所以換成莫耳數後只剩兩倍。接下來用 1.0 mol 與 0.5 mol 去分配總壓 300 kPa。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>題目已給莫耳質量。n(Ar)＝40 g÷40 g/mol＝1.00 mol，n(Ne)＝10 g÷20 g/mol＝0.50 mol。</li>
+<li>n總＝1.50 mol，所以 x(Ne)＝0.50/1.50＝1/3，而 Ar 的莫耳分率為 2/3。</li>
+<li>P(Ne)＝(1/3)×300＝100 kPa。再驗算 P(Ar)＝200 kPa，兩者相加為 300 kPa。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 100 kPa</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。100 kPa 反映 Ne 只占總莫耳數的三分之一。</li>
+<li><strong>(B) 錯誤</strong>。200 kPa 是 Ar 的分壓。</li>
+<li><strong>(C) 錯誤</strong>。150 kPa 是兩種氣體各占 50% 時的分壓，本題莫耳數為 1.00 mol 和 0.50 mol。</li>
+<li><strong>(D) 錯誤</strong>。60 kPa＝300×10/(40＋10)，這是將 Ne 的質量分率 20% 當成莫耳分率而得到的值。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　題目若給克數，先把每種氣體的克數除以各自的莫耳質量。加總的是莫耳數，再用指定成分在其中的占比去分配總壓。</p>
+<p><strong>跟做小例題</strong>　4 g He 是 1 mol，32 g O₂ 也是 1 mol。若總壓是 4 atm，兩種氣體各占一半，各有 2 atm 的分壓。</p>
+</div></details></template>
+<template id="question-05-5-1"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>等質量的 CH₄ 與 O₂混合在同一容器中，兩者的分壓比 P(CH₄)：P(O₂) 為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 4：1</li>
+<li>(B) 2：1</li>
+<li>(C) 1：2</li>
+<li>(D) 1：1</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>P(CH₄)：P(O₂) 的寫法指定甲烷在前，氧氣在後。題目沒說各自幾克，只有說兩者質量相同。</li>
+<li>可自行選一個方便的共同質量，例如各取 32 g。這時 CH₄ 有 32÷16＝2 mol，O₂ 有 32÷32＝1 mol。換成其他相同的克數，兩邊一起縮放，比值也一樣。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>分壓比可直接由莫耳數比求得。在同一混合容器中，P(CH₄)＝n(CH₄)RT/V，P(O₂)＝n(O₂)RT/V，因此 RT/V 可約掉。</li>
+<li>各取相同質量 m g。M(CH₄)＝16 g/mol、M(O₂)＝32 g/mol，兩者莫耳數分別是 m/16 與 m/32。</li>
+<li>依題目要求排列 CH₄ 在前、O₂ 在後。P(CH₄)：P(O₂)＝(m/16)：(m/32)＝2：1。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 2：1</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。4：1 會要求 CH₄ 的莫耳數是 O₂ 的四倍。兩者等質量時，由 32/16 可知只有兩倍。</li>
+<li><strong>(B) 正確</strong>。CH₄ 的莫耳質量為 O₂ 的一半，等質量時莫耳數為兩倍，所以分壓比為 2：1。</li>
+<li><strong>(C) 錯誤</strong>。1：2 是 16：32 的莫耳質量比，也等於把題目的分壓比順序倒過來。</li>
+<li><strong>(D) 錯誤</strong>。等質量並不保證有等莫耳數。M 不同，分壓比就不會是 1：1。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　問兩種氣體的分壓「比」時，各自求出 n 就可以直接寫莫耳數比。依題目要求把 A 寫在前、B 寫在後。等質量時可以將共同質量約掉，質量不同時則須各自代入。</p>
+<p><strong>跟做小例題</strong>　4 g H₂ 和 32 g O₂ 分別為 2 mol 和 1 mol，所以氫、氧分壓比為 2：1。若把 H₂ 改成 2 g，氫氣變為 1 mol，比例就改為 1：1。</p>
+</div></details></template>
+<template id="question-05-5-2"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>等質量的 N₂ 與 CO₂混合在同一容器中，兩者的分壓比 P(N₂)：P(CO₂) 為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 7：11</li>
+<li>(B) 1：1</li>
+<li>(C) 11：7</li>
+<li>(D) 2：1</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目問的是氮氣比二氧化碳。兩份樣品質量相同，只須分清 N₂ 為 28 g/mol、CO₂ 為 44 g/mol。</li>
+<li>先比較方向。同樣重時，28 g 就有 1 mol N₂，但需要 44 g 才有 1 mol CO₂。因此氮氣有較多莫耳數，所求比例的前項應比後項大。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>令兩種氣體都取 m g。n(N₂)＝m/28，n(CO₂)＝m/44，因為 M(N₂)＝28 g/mol、M(CO₂)＝44 g/mol。</li>
+<li>在同一瓶中，兩種氣體的分壓比等於莫耳數比。P(N₂)：P(CO₂)＝(m/28)：(m/44)。</li>
+<li>約掉 m，兩項同乘 28×44 得 44：28，再除以 4 得 11：7。N₂ 較輕，因此同質量下分壓較大。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 11：7</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。7：11 是把 N₂ 與 CO₂ 的次序對調後的結果。</li>
+<li><strong>(B) 錯誤</strong>。若兩種氣體莫耳數相等才是 1：1。相同質量除以不同莫耳質量，兩者莫耳數不同。</li>
+<li><strong>(C) 正確</strong>。等質量下莫耳數與莫耳質量成反比，正確化簡得到 11：7。</li>
+<li><strong>(D) 錯誤</strong>。2：1 表示比值為 2，但實際是 44/28≈1.57。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　問兩種氣體的分壓「比」時，各自求出 n 就可以直接寫莫耳數比。依題目要求把 A 寫在前、B 寫在後。等質量時可以將共同質量約掉，質量不同時則須各自代入。</p>
+<p><strong>跟做小例題</strong>　4 g H₂ 和 32 g O₂ 分別為 2 mol 和 1 mol，所以氫、氧分壓比為 2：1。若把 H₂ 改成 2 g，氫氣變為 1 mol，比例就改為 1：1。</p>
+</div></details></template>
+<template id="question-05-5-3"><p class="unit-name">道耳頓分壓定律</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>2 g 的 He 與 16 g 的 O₂混合在同一容器中，兩者的分壓比 P(He)：P(O₂) 為何？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1：2</li>
+<li>(B) 8：1</li>
+<li>(C) 1：1</li>
+<li>(D) 1：8</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這次的 2 g 與 16 g 明確不同。即使質量差了八倍，仍須用各自的莫耳質量來判斷兩種氣體的粒子數。</li>
+<li>2 g 是 4 g 的一半，16 g 是 32 g 的一半。把這兩個「一半」解讀成各自 0.50 mol，再比較兩者分壓。題目沒給總壓也可以求比值。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>本題兩種氣體的質量不同，先各自換成莫耳數。2 g He 含 2/4＝0.50 mol，16 g O₂ 含 16/32＝0.50 mol。</li>
+<li>在同一容器中，氣體的分壓為 nRT/V，兩氣體的 R、T、V 相同，分壓比等於莫耳數比。</li>
+<li>He 與 O₂ 各占總莫耳數 1.00 mol 的一半，所以兩者的分壓相等，都是總壓的 1/2。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 1：1</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。1：2 會要求 O₂ 莫耳數為 He 的兩倍，但兩者均為 0.50 mol。</li>
+<li><strong>(B) 錯誤</strong>。8：1 接近只用 32/4 比較莫耳質量的結果。只有等質量時才能只比較莫耳質量，本題質量不同。</li>
+<li><strong>(C) 正確</strong>。0.50：0.50 化簡為 1：1，和分壓比一致。</li>
+<li><strong>(D) 錯誤</strong>。1：8 是 2 g：16 g 的質量比。分壓跟莫耳數成正比，不能直接套用質量比。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>總壓</strong>是全部氣體合計造成的壓力。<strong>分壓</strong>是某一成分提供的部分。想像該成分單獨占據整個容器，溫度和它在混合物中相同，它所造成的壓力就是其分壓。</p>
+<p>道耳頓定律把各成分分壓相加得到總壓。對理想氣體，成分的莫耳分率 x＝該成分莫耳數÷總莫耳數，分壓則是 x×總壓。例如 1 mol 氧氣與 3 mol 氮氣共有 4 mol，氧氣占四分之一。若總壓為 4 atm，氧氣分壓為 1 atm。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　問兩種氣體的分壓「比」時，各自求出 n 就可以直接寫莫耳數比。依題目要求把 A 寫在前、B 寫在後。等質量時可以將共同質量約掉，質量不同時則須各自代入。</p>
+<p><strong>跟做小例題</strong>　4 g H₂ 和 32 g O₂ 分別為 2 mol 和 1 mol，所以氫、氧分壓比為 2：1。若把 H₂ 改成 2 g，氫氣變為 1 mol，比例就改為 1：1。</p>
+</div></details></template>
+<template id="options-05"><option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option>
+<option value="4-1">第 4-1 題</option>
+<option value="4-2">第 4-2 題</option>
+<option value="4-3">第 4-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-06-2-1"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 2-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 25 ℃、大氣壓 750 mmHg 下，以排水集氣法收集氫氣。瓶外水面比瓶內高 8.16 cm，當時水的飽和蒸氣壓為 24 mmHg，則氫氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 720 mmHg</li>
+<li>(B) 732 mmHg</li>
+<li>(C) 726 mmHg</li>
+<li>(D) 756 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>750 mmHg 是外界大氣壓。8.16 cm 是水面高低差，用來找瓶內濕氣的總壓。24 mmHg 是水蒸氣自己的分壓。</li>
+<li>先想哪一側把水推得較低。瓶內水面較低，代表瓶內總壓要比大氣壓大，所以水柱修正用加法。8.16 cm 是 13.6 cm 的 0.6 倍，等效壓差是 10 mmHg 的 0.6 倍。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>集氣瓶內含氫氣和水蒸氣。先求瓶內濕氣體的總壓 P濕，再扣除水蒸氣的分壓，才能得到 P(H₂)。</li>
+<li>瓶外水面較高。在瓶內水面的水平高度，瓶外水面之下深度為 8.16 cm，所以瓶內氣壓等於大氣壓加上這段水柱壓力。</li>
+<li>換算水柱壓差。13.6 cm 水柱相當於 10 mmHg，因此 ΔP＝(8.16/13.6)×10＝6 mmHg。P濕＝750＋6＝756 mmHg。</li>
+<li>扣除 25 ℃時水蒸氣分壓 24 mmHg，得 P(H₂)＝756−24＝732 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 732 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。720 mmHg＝750−6−24，把水柱修正的正負號弄反了。</li>
+<li><strong>(B) 正確</strong>。先加 6 mmHg 水柱壓差，再減去 24 mmHg 水蒸氣壓，得到 732 mmHg。</li>
+<li><strong>(C) 錯誤</strong>。726 mmHg＝750−24，只適用於瓶內外水面等高。本題還有 6 mmHg 的壓差。</li>
+<li><strong>(D) 錯誤</strong>。756 mmHg 是瓶內氫氣和水蒸氣的總壓，還要扣掉水蒸氣的分壓。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 2 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶外水面較高，所以先加水柱壓差。加完得到混合氣總壓，最後再扣同溫下的水蒸氣分壓。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶外高出 13.6 cm 水柱，水蒸氣壓 20 mmHg。濕氣總壓為 750＋10＝760 mmHg，乾氣分壓為 760−20＝740 mmHg。</p>
+</div></details></template>
+<template id="question-06-2-2"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 2-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 30 ℃、大氣壓 760 mmHg 下，以排水集氣法收集氧氣。瓶外水面比瓶內高 13.6 cm，當時水的飽和蒸氣壓為 32 mmHg，則氧氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 728 mmHg</li>
+<li>(B) 718 mmHg</li>
+<li>(C) 770 mmHg</li>
+<li>(D) 738 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這題要的是氧氣分壓。760 mmHg 描述外界，32 mmHg 描述瓶內水蒸氣所占的部分，兩個值都不是所求。</li>
+<li>水面差剛好是題卷的基準 13.6 cm，直接代成 10 mmHg。接著寫「先加 10，得到瓶內總壓，再扣 32，只留下氧氣」。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>瓶外水面高於瓶內 13.6 cm，較低的瓶內水面需由較大的氣壓維持。故 P濕＝P大氣＋ΔP。</li>
+<li>依換算，13.6 cm 水柱等效 10 mmHg。瓶內混合氣總壓是 760＋10＝770 mmHg。</li>
+<li>30 ℃時水的飽和蒸氣壓為 32 mmHg，故氧氣分壓 P(O₂)＝770−32＝738 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 738 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。728 mmHg＝760−32，忽略了水面高度差。</li>
+<li><strong>(B) 錯誤</strong>。718 mmHg＝760−10−32，適用於瓶內水面較高的反向情況。</li>
+<li><strong>(C) 錯誤</strong>。770 mmHg 只算到濕氣體的總壓，尚未扣除 32 mmHg 的水蒸氣分壓。</li>
+<li><strong>(D) 正確</strong>。738 mmHg 同時納入水柱造成的增壓及水蒸氣占去的分壓。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 2 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶外水面較高，所以先加水柱壓差。加完得到混合氣總壓，最後再扣同溫下的水蒸氣分壓。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶外高出 13.6 cm 水柱，水蒸氣壓 20 mmHg。濕氣總壓為 750＋10＝760 mmHg，乾氣分壓為 760−20＝740 mmHg。</p>
+</div></details></template>
+<template id="question-06-2-3"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 2-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 20 ℃、大氣壓 745 mmHg 下，以排水集氣法收集氮氣。瓶外水面比瓶內高 2.72 cm，當時水的飽和蒸氣壓為 18 mmHg，則氮氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 729 mmHg</li>
+<li>(B) 725 mmHg</li>
+<li>(C) 727 mmHg</li>
+<li>(D) 747 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>瓶外高 2.72 cm，要把 745 mmHg 稍微調大才是瓶內總壓。不過題目問的是氮氣，所以調完還須扣掉水蒸氣的 18 mmHg。</li>
+<li>2.72 是 13.6 的五分之一，對應的水柱壓差也是 10 mmHg 的五分之一。因為扣掉的水蒸氣分壓比加上的水柱壓差大，最後可預期低於 745 mmHg。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>瓶外水面比瓶內水面高 2.72 cm，所以濕氣體壓力比外界大氣壓稍高。</li>
+<li>ΔP＝(2.72/13.6)×10＝2 mmHg，故 P濕＝745＋2＝747 mmHg。</li>
+<li>P濕＝P(N₂)＋P水。已知 20 ℃時 P水＝18 mmHg，故 P(N₂)＝747−18＝729 mmHg。雖然濕氣體總壓高於大氣壓，扣水蒸氣後氮氣分壓仍低於大氣壓。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 729 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。729 mmHg 是 745＋2−18 的結果。</li>
+<li><strong>(B) 錯誤</strong>。725 mmHg＝745−2−18，水柱壓差方向用反。</li>
+<li><strong>(C) 錯誤</strong>。727 mmHg＝745−18，漏算瓶內較低水位帶來的 2 mmHg 壓差。</li>
+<li><strong>(D) 錯誤</strong>。747 mmHg 是濕氮氣的混合氣總壓，尚非氮氣自己的分壓。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 2 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶外水面較高，所以先加水柱壓差。加完得到混合氣總壓，最後再扣同溫下的水蒸氣分壓。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶外高出 13.6 cm 水柱，水蒸氣壓 20 mmHg。濕氣總壓為 750＋10＝760 mmHg，乾氣分壓為 760−20＝740 mmHg。</p>
+</div></details></template>
+<template id="question-06-3-1"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 25 ℃、大氣壓 760 mmHg 下，以排水集氣法收集氮氣。瓶內水面比瓶外高 8.16 cm，當時水的飽和蒸氣壓為 24 mmHg，則氮氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 730 mmHg</li>
+<li>(B) 736 mmHg</li>
+<li>(C) 742 mmHg</li>
+<li>(D) 754 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>先圈「瓶內水面高於瓶外」。這表示瓶內的氣體壓力較小。題目給的 760 mmHg 是外面的壓力，瓶內濕氣總壓要比它低。</li>
+<li>8.16 cm 水柱要先換成 6 mmHg。草稿上先留一行做水位修正，再留一行扣除水蒸氣的 24 mmHg。兩行都用減法，但每行減掉的東西不同。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>本題瓶內水面比較高。從瓶內較高水面往下到瓶外水面高度，瓶內水壓增加 ρgh。在瓶外水面高度兩側壓力平衡，故 P濕＋ΔP＝P大氣。</li>
+<li>ΔP＝(8.16/13.6)×10＝6 mmHg。P濕＝760−6＝754 mmHg。</li>
+<li>氮氣分壓還須扣除水蒸氣的 24 mmHg，得 P(N₂)＝754−24＝730 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 730 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。730 mmHg 正確反映兩次扣除，先扣水柱壓差，再扣水蒸氣分壓。</li>
+<li><strong>(B) 錯誤</strong>。736 mmHg＝760−24，漏扣瓶內較高水柱的 6 mmHg。</li>
+<li><strong>(C) 錯誤</strong>。742 mmHg＝760＋6−24，把瓶內、外的高低效果顛倒。</li>
+<li><strong>(D) 錯誤</strong>。754 mmHg 是瓶內混合氣的總壓，仍包含水蒸氣。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶內水面較高，所以先從大氣壓減去水柱壓差，隨後再扣水蒸氣壓。兩次減法分別處理水位和平衡水蒸氣。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶內水面比瓶外高 13.6 cm，且水蒸氣壓為 20 mmHg。濕氣壓是 750−10＝740 mmHg，乾氣分壓再減 20，得 720 mmHg。</p>
+</div></details></template>
+<template id="question-06-3-2"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 20 ℃、大氣壓 754 mmHg 下，以排水集氣法收集氧氣。瓶內水面比瓶外高 13.6 cm，當時水的飽和蒸氣壓為 18 mmHg，則氧氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 736 mmHg</li>
+<li>(B) 746 mmHg</li>
+<li>(C) 744 mmHg</li>
+<li>(D) 726 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>本題外界壓力是 754 mmHg，即使數字接近 760 mmHg，也要使用實際讀值。瓶內水面較高，氧氣和水蒸氣合計的壓力比 754 mmHg 小。</li>
+<li>13.6 cm 水柱換成 10 mmHg。先將 754 減 10。現在拿到的仍是濕氣總壓，再從這個數字扣 18 mmHg 的蒸氣壓。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>判斷壓差方向。瓶內水面高於瓶外 13.6 cm，瓶內濕氣體壓力比大氣壓低。</li>
+<li>13.6 cm 水柱相當於 10 mmHg，因此 P濕＝754−10＝744 mmHg。</li>
+<li>20 ℃的水蒸氣分壓是 18 mmHg。P(O₂)＝744−18＝726 mmHg。換個角度，氧氣的分壓比大氣壓少了 10＋18＝28 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 726 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。736 mmHg＝754−18，只有扣水蒸氣分壓。</li>
+<li><strong>(B) 錯誤</strong>。746 mmHg＝754＋10−18，用成瓶外水位較高的情形。</li>
+<li><strong>(C) 錯誤</strong>。744 mmHg 包含氧氣與水蒸氣兩部分，只求到了瓶內總壓。</li>
+<li><strong>(D) 正確</strong>。先把 754 mmHg 減去 10 mmHg，再扣 18 mmHg，得到 726 mmHg。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶內水面較高，所以先從大氣壓減去水柱壓差，隨後再扣水蒸氣壓。兩次減法分別處理水位和平衡水蒸氣。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶內水面比瓶外高 13.6 cm，且水蒸氣壓為 20 mmHg。濕氣壓是 750−10＝740 mmHg，乾氣分壓再減 20，得 720 mmHg。</p>
+</div></details></template>
+<template id="question-06-3-3"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 30 ℃、大氣壓 748 mmHg 下，以排水集氣法收集氫氣。瓶內水面比瓶外高 5.44 cm，當時水的飽和蒸氣壓為 32 mmHg，則氫氣的分壓為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 712 mmHg</li>
+<li>(B) 716 mmHg</li>
+<li>(C) 720 mmHg</li>
+<li>(D) 744 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>5.44 cm 描述瓶內外水面差。748 mmHg 是外界大氣壓，32 mmHg 是水蒸氣分壓。這題要留下氫氣所提供的那部分壓力。</li>
+<li>5.44÷13.6＝0.4，所以水柱壓差是 10×0.4 mmHg。因瓶內水面較高，而且最後只求氫氣，應先後扣掉這項壓差及 32 mmHg。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>瓶內水面比瓶外高 5.44 cm，故須以 P濕＝P大氣−ΔP 計算瓶內的混合氣壓力。</li>
+<li>ΔP＝(5.44/13.6)×10＝4 mmHg。瓶內總壓為 748−4＝744 mmHg。</li>
+<li>混合氣由氫氣和水蒸氣提供壓力，故 P(H₂)＝744−32＝712 mmHg。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 712 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。712 mmHg 包含正確的水柱扣減與水蒸氣扣減。</li>
+<li><strong>(B) 錯誤</strong>。716 mmHg＝748−32，只扣水蒸氣，漏掉 4 mmHg 水柱壓差。</li>
+<li><strong>(C) 錯誤</strong>。720 mmHg＝748＋4−32，水柱壓差應從外界氣壓扣除。</li>
+<li><strong>(D) 錯誤</strong>。744 mmHg 是水柱校正後的瓶內總壓，還有 32 mmHg 來自水蒸氣。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　瓶內水面較高，所以先從大氣壓減去水柱壓差，隨後再扣水蒸氣壓。兩次減法分別處理水位和平衡水蒸氣。</p>
+<p><strong>跟做小例題</strong>　大氣壓 750 mmHg，瓶內水面比瓶外高 13.6 cm，且水蒸氣壓為 20 mmHg。濕氣壓是 750−10＝740 mmHg，乾氣分壓再減 20，得 720 mmHg。</p>
+</div></details></template>
+<template id="question-06-5-1"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>於 27 ℃以排水集氣法收集氧氣，量得體積 100 mL，且瓶內外水面等高。大氣壓為 787 mmHg，水的飽和蒸氣壓為 27 mmHg。乾燥氧氣在 STP 的體積約為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 100.0 mL</li>
+<li>(B) 94.2 mL</li>
+<li>(C) 109.9 mL</li>
+<li>(D) 91.0 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>100 mL 是收集時占據的瓶內空間。先用「水面等高」確認總壓等於 787 mmHg，再找同一個空間裡氧氣的分壓。</li>
+<li>在草稿寫兩列。第一列是收集時，V₁＝100 mL、T₁＝300 K、P₁＝787−27 mmHg。第二列是乾氧在 STP，P₂＝760 mmHg、T₂＝273 K、V₂ 未知。兩個壓力化簡後可以約掉。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>瓶內外水面等高，因此 P濕＝P大氣＝787 mmHg。乾燥氧氣的初態分壓為 787−27＝760 mmHg。</li>
+<li>從收集狀態到標準狀況，追蹤同一份氧氣的莫耳數。初態 V₁＝100 mL、T₁＝27＋273＝300 K、P₁＝760 mmHg。STP 的 T₂＝273 K、P₂＝760 mmHg。</li>
+<li>由 P₁V₁/T₁＝P₂V₂/T₂，得 V₂＝100×(760/760)×(273/300)＝91.0 mL。因為乾氧的初末壓力正好相同，體積減少完全來自降溫。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 91.0 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。100.0 mL 是原來的量測值。雖然乾氧初末壓力相同，300 K 降到 273 K 仍使體積減少。</li>
+<li><strong>(B) 錯誤</strong>。94.2 mL 是用 787 mmHg 當成氧氣分壓得到的值，等於把水蒸氣壓也算給氧氣。</li>
+<li><strong>(C) 錯誤</strong>。109.9 mL 來自把溫度比顛倒成 300/273，因此錯判降溫後體積變大。</li>
+<li><strong>(D) 正確</strong>。91.0 mL 先扣掉水蒸氣，並正確使用 273/300 的溫度比。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先找收集當時的乾氣分壓，再把同一份氣體換算到 0 ℃、1 atm。兩狀態的莫耳數相同，因為始終只追蹤被收集的成分。由 PV＝nRT 得 P₁V₁/T₁＝P₂V₂/T₂，整理成 V₂＝V₁×(P₁/P₂)×(T₂/T₁)。</p>
+<p><strong>跟做小例題</strong>　若 200 mL 乾氣在 300 K 的壓力是 380 mmHg，要換到 273 K、760 mmHg，先因壓力變兩倍將體積乘 380/760＝1/2，再因降溫乘 273/300＝0.91。兩個因子都要乘，得到 200×0.5×0.91＝91 mL。</p>
+</div></details></template>
+<template id="question-06-5-2"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>於 20 ℃以排水集氣法收集氮氣，量得體積 80 mL，且瓶內外水面等高。大氣壓為 748 mmHg，水的飽和蒸氣壓為 18 mmHg。乾燥氮氣在 STP 的體積約為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 76.8 mL</li>
+<li>(B) 71.6 mL</li>
+<li>(C) 82.5 mL</li>
+<li>(D) 73.4 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>初態的氮氣體積用原來量到的 80 mL。用道耳頓定律扣除水蒸氣時，是把總壓分開算，這一步不會先扣掉若干 mL。</li>
+<li>兩個體積修正要各自看。乾氮從 730 mmHg 換到 760 mmHg，要乘小於 1 的壓力因子。從 293 K 降到 273 K，也要乘小於 1 的溫度因子。所得體積應比 80 mL 小。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>瓶內外水面等高，濕氣體總壓為 748 mmHg。扣除 20 ℃時的水蒸氣壓 18 mmHg，得氮氣初態分壓 730 mmHg。</li>
+<li>初態的溫度為 20＋273＝293 K，末態 STP 為 273 K、760 mmHg。對固定莫耳數的氮氣，用 V₂＝V₁(P₁/P₂)(T₂/T₁)。</li>
+<li>代入 V₂＝80×(730/760)×(273/293)≈71.60 mL，取至小數第一位為 71.6 mL。升壓與降溫都使末態體積減少。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 71.6 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。76.8 mL 來自 80×730/760，只處理壓力，漏乘降溫因子 273/293。</li>
+<li><strong>(B) 正確</strong>。71.6 mL 正確同時校正氮氣分壓及絕對溫度。</li>
+<li><strong>(C) 錯誤</strong>。82.5 mL 接近 80×(730/760)×(293/273)，把末溫與初溫的比顛倒。</li>
+<li><strong>(D) 錯誤</strong>。73.4 mL 使用了 748 mmHg 作為初態分壓，漏扣 18 mmHg 的水蒸氣壓。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先找收集當時的乾氣分壓，再把同一份氣體換算到 0 ℃、1 atm。兩狀態的莫耳數相同，因為始終只追蹤被收集的成分。由 PV＝nRT 得 P₁V₁/T₁＝P₂V₂/T₂，整理成 V₂＝V₁×(P₁/P₂)×(T₂/T₁)。</p>
+<p><strong>跟做小例題</strong>　若 200 mL 乾氣在 300 K 的壓力是 380 mmHg，要換到 273 K、760 mmHg，先因壓力變兩倍將體積乘 380/760＝1/2，再因降溫乘 273/300＝0.91。兩個因子都要乘，得到 200×0.5×0.91＝91 mL。</p>
+</div></details></template>
+<template id="question-06-5-3"><p class="unit-name">排水集氣法與水蒸氣分壓</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>於 37 ℃以排水集氣法收集氫氣，量得體積 150 mL，且瓶內外水面等高。大氣壓為 760 mmHg，水的飽和蒸氣壓為 47 mmHg。乾燥氫氣在 STP 的體積約為多少 mL？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 159.8 mL</li>
+<li>(B) 123.9 mL</li>
+<li>(C) 132.1 mL</li>
+<li>(D) 140.7 mL</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>收集時外界總壓是 760 mmHg，標準狀況的乾氣壓力也是 760 mmHg，但初態公式要填「乾氫分壓」，先扣水蒸氣的 47 mmHg。</li>
+<li>先按 150×713÷760 算出只修正壓力時的體積，再乘以 273÷310 修正降溫。初態較熱且乾氫分壓較低，因此兩項都讓末體積縮小。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>水面等高，P濕＝760 mmHg。扣除水蒸氣的 47 mmHg，氫氣在收集時的分壓是 713 mmHg。</li>
+<li>初態 V₁＝150 mL、T₁＝37＋273＝310 K。末態乾燥氫氣在 STP，T₂＝273 K、P₂＝760 mmHg。</li>
+<li>將這份氫氣的 P、V、T 代入 V₂＝150×(713/760)×(273/310)≈123.928 mL，取一位小數為 123.9 mL。</li>
+</ol>
+<p class="answer"><strong>正解　(B) 123.9 mL</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。159.8 mL 接近 150×(713/760)×(310/273)。顛倒溫度比後會得到不合理的體積增大。</li>
+<li><strong>(B) 正確</strong>。123.9 mL 已正確使用乾氫氣的 713 mmHg 與 273/310 的溫度比。</li>
+<li><strong>(C) 錯誤</strong>。132.1 mL 是 150×273/310 的結果，等同把包含水蒸氣的 760 mmHg 全當成氫氣的初態分壓。</li>
+<li><strong>(D) 錯誤</strong>。140.7 mL 是 150×713/760 的結果，只做壓力換算，漏算由 310 K 降至 273 K。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>收集到的是含水蒸氣的氣體。</strong> 集氣瓶中的氣相包含被收集的氣體和從水面蒸發進去的水分子。題卷提供某溫度的飽和蒸氣壓，計算時用它當作瓶內水蒸氣分壓。瓶內濕氣總壓＝收集氣體的分壓＋水蒸氣分壓。</p>
+<p><strong>先比水位，求瓶內混合氣的總壓。</strong> 瓶內外是連通且靜止的水。水面下方的水壓隨深度增加，在同一水平高度的相通水中，兩處壓力相同。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:left">看見的水位</th>
+<th style="text-align:left">瓶內濕氣總壓</th>
+<th style="text-align:left">怎麼想</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">瓶外水面比瓶內高</td>
+<td style="text-align:left">大氣壓＋水柱壓差</td>
+<td style="text-align:left">瓶內的氣體把自己的水面壓得比較低。</td>
+</tr>
+<tr>
+<td style="text-align:left">瓶內水面比瓶外高</td>
+<td style="text-align:left">大氣壓−水柱壓差</td>
+<td style="text-align:left">外面氣壓較大，把瓶內水面推得比較高。</td>
+</tr>
+<tr>
+<td style="text-align:left">兩邊水面等高</td>
+<td style="text-align:left">等於大氣壓</td>
+<td style="text-align:left">兩邊沒有靠水柱高度差平衡的壓差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>再求收集氣體本身的分壓。</strong> 從已修正的瓶內濕氣總壓扣掉水蒸氣分壓。水柱變成壓差用「水面高度差（cm）÷13.6×10」，所得單位為 mmHg。題卷採 13.6 cm 水柱相當於 10 mmHg。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先找收集當時的乾氣分壓，再把同一份氣體換算到 0 ℃、1 atm。兩狀態的莫耳數相同，因為始終只追蹤被收集的成分。由 PV＝nRT 得 P₁V₁/T₁＝P₂V₂/T₂，整理成 V₂＝V₁×(P₁/P₂)×(T₂/T₁)。</p>
+<p><strong>跟做小例題</strong>　若 200 mL 乾氣在 300 K 的壓力是 380 mmHg，要換到 273 K、760 mmHg，先因壓力變兩倍將體積乘 380/760＝1/2，再因降溫乘 273/300＝0.91。兩個因子都要乘，得到 200×0.5×0.91＝91 mL。</p>
+</div></details></template>
+<template id="options-06"><option value="2-1">第 2-1 題</option>
+<option value="2-2">第 2-2 題</option>
+<option value="2-3">第 2-3 題</option>
+<option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-07-4-1"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 4-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在容積 10 L 的剛性真空容器中加入 9 g 水，使溫度維持在 100 ℃。若此溫度下水的飽和蒸氣壓為 1 atm，平衡時容器內的壓力約為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 3.06 atm</li>
+<li>(B) 0.61 atm</li>
+<li>(C) 1.53 atm</li>
+<li>(D) 1.00 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這個容器一開始沒有氣體。放進去的 9 g 水可有一部分變成蒸氣，所求是多等一段時間、狀態穩定後的壓力。</li>
+<li>題目給 1 atm，是這個溫度下液水和水蒸氣共存時會到達的壓力。先用全部 9 g 做一次試算。如果假想結果超過 1 atm，就表示水量足夠，壓力取 1 atm。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>容器原先是真空，加入水之後只有水蒸氣能提供氣壓。先假設 9 g 水全部汽化，再把算出的壓力與 100 ℃的飽和蒸氣壓比較。</li>
+<li>n總＝9/18＝0.50 mol。T＝373 K、V＝10 L。全部汽化時的假想壓力 P全汽＝nRT/V＝0.50×0.082×373/10≈1.53 atm。</li>
+<li>1.53 atm 高於飽和蒸氣壓 1 atm，表示水不會全留在氣態。達平衡時氣相壓力就是 1.00 atm，剩餘的水為液態。</li>
+<li>用質量檢查。維持 1 atm 只需 n氣＝1×10/(0.082×373)≈0.327 mol，即約 5.89 g 水變為蒸氣。原有 9 g，故約 3.11 g 保持液態。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 1.00 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。3.06 atm 連全汽化的假想值都超過，也高於有液水共存時的飽和蒸氣壓。</li>
+<li><strong>(B) 錯誤</strong>。0.61 atm 低於飽和蒸氣壓。在 100 ℃、10 L 只對應約 3.6 g 水蒸氣，還有足夠液態水繼續蒸發到飽和。</li>
+<li><strong>(C) 錯誤</strong>。1.53 atm 是假設 9 g 全部汽化後得到的值。高於飽和蒸氣壓，該假設下的氣相無法成為平衡結果。</li>
+<li><strong>(D) 正確</strong>。1.00 atm 對應 100 ℃的飽和蒸氣壓，而且本題水量足以達到飽和。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先假設液水全部汽化，算出 P全汽化＝n總RT/V，再與飽和蒸氣壓比較。假想值低於飽和值時，全部汽化仍不飽和，採假想值。假想值高於飽和值時，平衡時會留下液態水，壓力取飽和值。</p>
+<p><strong>跟做小例題</strong>　假設某溫度的飽和蒸氣壓為 0.50 atm。若全汽化只能達 0.20 atm，最後就是 0.20 atm。若全汽化試算達 0.80 atm，表示水量足以達飽和，最後為 0.50 atm。比較前先讓兩個壓力用相同單位。</p>
+</div></details></template>
+<template id="question-07-4-2"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 4-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在容積 10 L 的剛性真空容器中加入 3.6 g 水，使溫度維持在 100 ℃。若此溫度下水的飽和蒸氣壓為 1 atm，平衡時容器內的壓力約為多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 1.000 atm</li>
+<li>(B) 0.306 atm</li>
+<li>(C) 0.612 atm</li>
+<li>(D) 1.223 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>溫度、容積和飽和蒸氣壓跟前一題相同，唯一變少的是水量。3.6 g 只代表投入總量，須先判斷這些水夠不夠讓蒸氣達到飽和。</li>
+<li>用 3.6÷18＝0.20 mol 做全汽化試算。如果試算出的氣壓還比 1 atm 小，就算沒有任何液水剩下，也只能達到該試算值。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>先算水若全部汽化時能達到多少壓力，才知道能否達到飽和。3.6 g 水相當於 3.6/18＝0.20 mol。</li>
+<li>用 T＝373 K、V＝10 L 計算 P全汽＝0.20×0.082×373/10＝0.61172 atm，約為 0.612 atm。</li>
+<li>P全汽 小於飽和蒸氣壓 1 atm，說明即使所有液水都汽化，蒸氣仍未飽和。平衡時的壓力就採 0.612 atm。</li>
+<li>也可反算達飽和所需水量。1 atm 下 10 L 至少需要 n＝10/(0.082×373)≈0.327 mol，約 5.89 g，超過實際的 3.6 g。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 0.612 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。1.000 atm 需要約 5.89 g 水供應蒸氣，本題水量不足。</li>
+<li><strong>(B) 錯誤</strong>。0.306 atm 僅是正確值的一半，在題給溫度、容積下只對應 0.10 mol 蒸氣。尚有液水時會繼續蒸發。</li>
+<li><strong>(C) 正確</strong>。0.612 atm 是 0.20 mol 水全汽化時的壓力，且低於飽和值。</li>
+<li><strong>(D) 錯誤</strong>。1.223 atm 幾乎等於把莫耳數加倍後算出的壓力，既超出題給水量，又超過飽和上限。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先假設液水全部汽化，算出 P全汽化＝n總RT/V，再與飽和蒸氣壓比較。假想值低於飽和值時，全部汽化仍不飽和，採假想值。假想值高於飽和值時，平衡時會留下液態水，壓力取飽和值。</p>
+<p><strong>跟做小例題</strong>　假設某溫度的飽和蒸氣壓為 0.50 atm。若全汽化只能達 0.20 atm，最後就是 0.20 atm。若全汽化試算達 0.80 atm，表示水量足以達飽和，最後為 0.50 atm。比較前先讓兩個壓力用相同單位。</p>
+</div></details></template>
+<template id="question-07-4-3"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 4-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在容積 8 L 的剛性真空容器中加入 3.6 g 水，使溫度維持在 80 ℃。若此溫度下水的飽和蒸氣壓為 355 mmHg，平衡時容器內的壓力約為多少 mmHg？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 275 mmHg</li>
+<li>(B) 550 mmHg</li>
+<li>(C) 178 mmHg</li>
+<li>(D) 355 mmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>這題的飽和蒸氣壓給的是 355 mmHg，可是 R 的壓力單位是 atm。整道題最重要的準備是讓兩個要比較的壓力先用同一單位。</li>
+<li>有兩種合法做法。可以將假想壓力乘 760 換成 mmHg，再與 355 比。也可以先把 355 除以 760 換成 atm，再和由 nRT/V 得到的壓力比。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>容器原為真空，因此平衡壓力只來自水蒸氣。3.6 g 水相當於 0.20 mol，80 ℃換為 353 K。</li>
+<li>假如 0.20 mol 全部汽化，P全汽＝0.20×0.082×353/8＝0.72365 atm。換成 mmHg 為 0.72365×760≈550 mmHg。</li>
+<li>550 mmHg 高於題給的飽和蒸氣壓 355 mmHg。氣態與液態平衡共存時，水蒸氣會維持 355 mmHg。</li>
+<li>驗算實際汽化量。n氣＝(355/760)×8/(0.082×353)≈0.129 mol，約為 2.32 g 水蒸氣，另有約 1.28 g 液態水。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 355 mmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。275 mmHg 低於 355 mmHg，在容器內仍有水可以繼續蒸發，無法作為平衡壓力。</li>
+<li><strong>(B) 錯誤</strong>。550 mmHg 是全部汽化的假想壓力，高於 80 ℃的飽和值，不能當成最後壓力。</li>
+<li><strong>(C) 錯誤</strong>。178 mmHg 接近飽和蒸氣壓的一半。是否達飽和須算可供的莫耳數，不能直接把飽和值對半。</li>
+<li><strong>(D) 正確</strong>。355 mmHg 是題設溫度的飽和蒸氣壓，計算確認水量足以達到此值。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 4 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先假設液水全部汽化，算出 P全汽化＝n總RT/V，再與飽和蒸氣壓比較。假想值低於飽和值時，全部汽化仍不飽和，採假想值。假想值高於飽和值時，平衡時會留下液態水，壓力取飽和值。</p>
+<p><strong>跟做小例題</strong>　假設某溫度的飽和蒸氣壓為 0.50 atm。若全汽化只能達 0.20 atm，最後就是 0.20 atm。若全汽化試算達 0.80 atm，表示水量足以達飽和，最後為 0.50 atm。比較前先讓兩個壓力用相同單位。</p>
+</div></details></template>
+<template id="question-07-5-1"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 5-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 27 ℃時，水的飽和蒸氣壓為 27 mmHg。若體積 76 L 的空氣相對濕度為 40%，則其中約含多少 g 的水蒸氣？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.79 g</li>
+<li>(B) 1.98 g</li>
+<li>(C) 1.19 g</li>
+<li>(D) 0.40 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>27 mmHg 是同溫度下的飽和上限。題目說相對濕度 40%，表示實際的水蒸氣分壓只取該上限的 40%。76 L 則是水蒸氣和其他氣體都分布其中的空間。</li>
+<li>把單位沿路寫一遍。mmHg 先除以 760 得 atm，代入 n＝PV/(RT) 後會得到 mol，再乘 18 g/mol。題目要求 g，這條換算鏈做完才到答案。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>相對濕度表示實際水蒸氣分壓占同溫下飽和蒸氣壓的百分比，即 RH＝P水/P飽和×100%。40% 要代入 0.40。</li>
+<li>水蒸氣分壓 P水＝0.40×27＝10.8 mmHg。換為 atm 是 10.8/760≈0.01421 atm，因題給的 R 採 atm·L/(mol·K)。</li>
+<li>對水蒸氣這個成分用 n＝PV/(RT)。V＝76 L、T＝300 K，得 n＝(10.8/760)×76/(0.082×300)≈0.04390 mol。</li>
+<li>乘以水的莫耳質量 18 g/mol，得 m≈0.790 g，取到小數第二位為 0.79 g。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 0.79 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。0.79 g 正確把 40% 轉換為實際水蒸氣分壓，再經莫耳數換成質量。</li>
+<li><strong>(B) 錯誤</strong>。1.98 g 接近以 27 mmHg 飽和蒸氣壓直接代入算出的質量，對應相對濕度 100%。</li>
+<li><strong>(C) 錯誤</strong>。1.19 g 約為正確值的 1.5 倍，對應約 60% 的相對濕度。</li>
+<li><strong>(D) 錯誤</strong>。0.40 g 約為正確值的一半，相當於以約 20% 的相對濕度計算。40% 也不是質量的克數。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　用相對濕度取得水蒸氣的實際分壓，將 mmHg 換成 atm，再用 n＝PV/(RT) 得莫耳數。乘上 18 g/mol 才得到克數。水蒸氣分布在整個容器，因此 V 是整個氣相容積。</p>
+<p><strong>跟做小例題</strong>　若飽和蒸氣壓為 20 mmHg，相對濕度為 60%，則水蒸氣分壓是 0.60×20＝12 mmHg。使用以 atm 表示的 R 時，代入 12÷760 atm。相對濕度已經乘進分壓，最後的克數不用再乘一次。</p>
+</div></details></template>
+<template id="question-07-5-2"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 5-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 20 ℃時，水的飽和蒸氣壓為 18 mmHg。若體積 50 L 的空氣相對濕度為 50%，則其中約含多少 g 的水蒸氣？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.22 g</li>
+<li>(B) 0.67 g</li>
+<li>(C) 0.44 g</li>
+<li>(D) 0.89 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>50% 表示一半。所以用 18 mmHg 的一半計算水蒸氣的分壓。50 L 是整瓶氣體的體積，水蒸氣也能分布到整個 50 L。</li>
+<li>將 20 ℃ 換成 293 K 後，可把算式整理成 m＝(9/760)×50×18÷(0.082×293)。相對濕度已反映在 9 mmHg 裡，不必再把 50 L 或克數減半。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>相對濕度 50% 表示水蒸氣分壓為飽和蒸氣壓的一半。P水＝0.50×18＝9 mmHg。</li>
+<li>換成適用於 R 的單位，P水＝9/760 atm。空氣整個容積 50 L 都是水蒸氣所分布的空間，對水蒸氣用 V＝50 L。T＝20＋273＝293 K。</li>
+<li>n水＝(9/760)×50/(0.082×293)≈0.02464 mol。m＝n水×18≈0.444 g，約為 0.44 g。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 0.44 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0.22 g 約為正確值的一半。分壓已乘過相對濕度，不需再把計算結果對半。</li>
+<li><strong>(B) 錯誤</strong>。0.67 g 接近同溫同體積下、相對濕度 75% 時的水蒸氣質量。</li>
+<li><strong>(C) 正確</strong>。0.44 g 由 9 mmHg 正確換算成 atm 後求得。</li>
+<li><strong>(D) 錯誤</strong>。0.89 g 接近用 18 mmHg 直接計算的飽和水蒸氣質量，約為正確值的兩倍。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　用相對濕度取得水蒸氣的實際分壓，將 mmHg 換成 atm，再用 n＝PV/(RT) 得莫耳數。乘上 18 g/mol 才得到克數。水蒸氣分布在整個容器，因此 V 是整個氣相容積。</p>
+<p><strong>跟做小例題</strong>　若飽和蒸氣壓為 20 mmHg，相對濕度為 60%，則水蒸氣分壓是 0.60×20＝12 mmHg。使用以 atm 表示的 R 時，代入 12÷760 atm。相對濕度已經乘進分壓，最後的克數不用再乘一次。</p>
+</div></details></template>
+<template id="question-07-5-3"><p class="unit-name">水蒸氣、相對濕度與含液體容器</p>
+<h2 id="question-title">第 5-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>在 30 ℃時，水的飽和蒸氣壓為 32 mmHg。若體積 80 L 的空氣相對濕度為 75%，則其中約含多少 g 的水蒸氣？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 2.44 g</li>
+<li>(B) 2.75 g</li>
+<li>(C) 1.83 g</li>
+<li>(D) 0.92 g</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>75% 也就是四分之三。將 32 mmHg 先除以 4 再乘 3，可找到實際水蒸氣分壓。題目問的是多少公克，還要再用氣體方程式。</li>
+<li>若想檢查方向，可以先想相同容積、同溫的飽和狀態下有多少水蒸氣。題目的質量應為飽和狀態的 75%，必須低於飽和質量。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>30 ℃時飽和蒸氣壓是 32 mmHg，而相對濕度為 75%，故實際分壓 P水＝32×0.75＝24 mmHg。</li>
+<li>將 24 mmHg 換成 24/760 atm，30 ℃換成 303 K。水蒸氣的莫耳數為 (24/760)×80/(0.082×303)≈0.1017 mol。</li>
+<li>m水＝0.1017×18≈1.830 g，取兩位小數得 1.83 g。同溫同容積下水蒸氣質量與分壓成正比，亦可先求飽和質量，再乘 0.75。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 1.83 g</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。2.44 g 是直接使用 32 mmHg 算出的飽和水蒸氣質量。乘以 0.75 才得到題目的水蒸氣質量。</li>
+<li><strong>(B) 錯誤</strong>。2.75 g 甚至比 30 ℃、80 L 時的飽和質量約 2.44 g 更高，與 75% 的相對濕度不符。</li>
+<li><strong>(C) 正確</strong>。1.83 g 對應實際分壓 24 mmHg，約是飽和水蒸氣質量的四分之三。</li>
+<li><strong>(D) 錯誤</strong>。0.92 g 約為 1.83 g 的一半，相當於把實際水蒸氣分壓再對半。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>蒸發</strong>是水分子從液體進入氣相。<strong>凝結</strong>是分子從水蒸氣回到液體。當容器中液態水和水蒸氣在固定溫度下共存並達平衡，蒸發與凝結等速進行。這時的水蒸氣分壓稱為該溫度的<strong>飽和蒸氣壓</strong>。</p>
+<ul>
+<li>水量充足時，水蒸氣能達到飽和，剩餘的水是液態。</li>
+<li>水太少而全蒸發時，水蒸氣壓可能低於飽和蒸氣壓。</li>
+<li>容器裡若還有空氣，水蒸氣只提供一部分壓力。若容器原先是真空且加入的只有水，總壓就是水蒸氣壓。</li>
+</ul>
+<p><strong>相對濕度</strong>是在同一溫度下比較「實際水蒸氣分壓」與「飽和蒸氣壓」。例如相對濕度 50%，實際水蒸氣分壓是飽和值的一半。相對濕度 100% 表示水蒸氣飽和，空氣中的氮氣等成分仍可存在。</p>
+<h3>基礎版第 5 題的變化</h3>
+<p><strong>這組先練什麼</strong>　用相對濕度取得水蒸氣的實際分壓，將 mmHg 換成 atm，再用 n＝PV/(RT) 得莫耳數。乘上 18 g/mol 才得到克數。水蒸氣分布在整個容器，因此 V 是整個氣相容積。</p>
+<p><strong>跟做小例題</strong>　若飽和蒸氣壓為 20 mmHg，相對濕度為 60%，則水蒸氣分壓是 0.60×20＝12 mmHg。使用以 atm 表示的 R 時，代入 12÷760 atm。相對濕度已經乘進分壓，最後的克數不用再乘一次。</p>
+</div></details></template>
+<template id="options-07"><option value="4-1">第 4-1 題</option>
+<option value="4-2">第 4-2 題</option>
+<option value="4-3">第 4-3 題</option>
+<option value="5-1">第 5-1 題</option>
+<option value="5-2">第 5-2 題</option>
+<option value="5-3">第 5-3 題</option></template>
+<template id="question-08-3-1"><p class="unit-name">壓力計與壓力單位</p>
+<h2 id="question-title">第 3-1 題</h2>
+<div class="prose solution"><blockquote>
+<p>某高山觀測站測得大氣壓為 810.4 hPa，約等於多少 torr？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 608 torr</li>
+<li>(B) 600 torr</li>
+<li>(C) 760 torr</li>
+<li>(D) 810 torr</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>一開始是 810.4 hPa，答案需要 torr。已知換算表把兩套單位都接到 atm，所以可以用 atm 當中間步驟。</li>
+<li>先比較 810.4 和 1013，前者大約是後者的八成。換成 torr 後，數字也應該是 760 的八成。可先據此排除大於或等於 760 的答案。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>題卷給 1 atm≈1013 hPa，同時 1 atm＝760 torr。可先把 hPa 換成 atm，再把 atm 換成 torr。</li>
+<li>810.4 hPa×(1 atm/1013 hPa)＝0.80 atm。hPa 約掉，剩下 atm。</li>
+<li>0.80 atm×(760 torr/1 atm)＝608 torr。也可直接以 810.4×760/1013 算到同一結果。</li>
+</ol>
+<p class="answer"><strong>正解　(A) 608 torr</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 正確</strong>。608 torr 是 760 torr 的 80%，與 810.4 hPa 是 1013 hPa 的 80% 一致。</li>
+<li><strong>(B) 錯誤</strong>。600 torr 比正確值少 8 torr。用題卷給定的 1013 hPa 換算會得到 608 torr。</li>
+<li><strong>(C) 錯誤</strong>。760 torr 對應 1 atm，約為 1013 hPa，高於測得的 810.4 hPa。</li>
+<li><strong>(D) 錯誤</strong>。810 torr 接近把原數字 810.4 直接改標成 torr。兩單位的數值比例為 760/1013，不能只改單位名稱。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>換單位不改變原本的壓力。</strong> hPa、atm、torr 和 cmHg 都可表示壓力。換單位時，乘上一個代表同一壓力的比值，讓原單位在分子和分母互相約掉。</p>
+<p>題卷採 1 atm 約等於 1013 hPa，也採 1 atm＝760 torr＝760 mmHg。760 mmHg 可寫成 76 cmHg，因為水銀柱高度從毫米換成公分要除以 10。若用 Pa 表示，1 hPa＝100 Pa，所以 1013 hPa 對應 101300 Pa。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用題給的 hPa 數字除以 1013 取得 atm，再依題意保留 atm、乘 760 求 torr，或乘 76 求 cmHg。</p>
+<p><strong>跟做小例題</strong>　506.5 hPa 是 1013 hPa 的一半，所以約等於 0.50 atm、380 torr 或 38 cmHg。數字不同，表示的是相同大小的壓力。</p>
+</div></details></template>
+<template id="question-08-3-2"><p class="unit-name">壓力計與壓力單位</p>
+<h2 id="question-title">第 3-2 題</h2>
+<div class="prose solution"><blockquote>
+<p>用氣壓計量得密閉容器的氣壓為 1114.3 hPa，約等於多少 atm？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 0.91 atm</li>
+<li>(B) 1.01 atm</li>
+<li>(C) 1.10 atm</li>
+<li>(D) 1.20 atm</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目只需要從 hPa 變成 atm。1114.3 hPa 比約等於 1 atm 的 1013 hPa 大，因此答案應略大於 1。</li>
+<li>將換算寫成 1114.3 hPa×(1 atm/1013 hPa)，原單位 hPa 才能消掉。做到這步已經得到 atm，不用接著乘 760。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>將 hPa 換成 atm 時，使用 1 atm≈1013 hPa。換算因子要讓原來的 hPa 約掉。</li>
+<li>1114.3 hPa×(1 atm/1013 hPa)＝1.10 atm，因 1114.3＝1.10×1013。</li>
+<li>1114.3 hPa 比 1 atm 所對應的 1013 hPa 高 10%，所以答案應略大於 1 atm，並恰為 1.10 atm。</li>
+</ol>
+<p class="answer"><strong>正解　(C) 1.10 atm</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。0.91 atm 由反比 1013/1114.3≈0.91 得到，壓力比 1 atm 低，與測量值的大小關係矛盾。</li>
+<li><strong>(B) 錯誤</strong>。1.01 atm 只比標準氣壓高 1%，而本題比 1013 hPa 高了 10%。</li>
+<li><strong>(C) 正確</strong>。1.10 atm 乘以 1013 hPa/atm，正好回到 1114.3 hPa。</li>
+<li><strong>(D) 錯誤</strong>。1.20 atm 對應 1215.6 hPa，比實際量到的值更高。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>換單位不改變原本的壓力。</strong> hPa、atm、torr 和 cmHg 都可表示壓力。換單位時，乘上一個代表同一壓力的比值，讓原單位在分子和分母互相約掉。</p>
+<p>題卷採 1 atm 約等於 1013 hPa，也採 1 atm＝760 torr＝760 mmHg。760 mmHg 可寫成 76 cmHg，因為水銀柱高度從毫米換成公分要除以 10。若用 Pa 表示，1 hPa＝100 Pa，所以 1013 hPa 對應 101300 Pa。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用題給的 hPa 數字除以 1013 取得 atm，再依題意保留 atm、乘 760 求 torr，或乘 76 求 cmHg。</p>
+<p><strong>跟做小例題</strong>　506.5 hPa 是 1013 hPa 的一半，所以約等於 0.50 atm、380 torr 或 38 cmHg。數字不同，表示的是相同大小的壓力。</p>
+</div></details></template>
+<template id="question-08-3-3"><p class="unit-name">壓力計與壓力單位</p>
+<h2 id="question-title">第 3-3 題</h2>
+<div class="prose solution"><blockquote>
+<p>某測站的氣壓為 962.35 hPa，若以 cmHg 表示，約為多少？</p>
+</blockquote>
+<h3>題目選項</h3>
+<ul>
+<li>(A) 79.8 cmHg</li>
+<li>(B) 76.0 cmHg</li>
+<li>(C) 68.4 cmHg</li>
+<li>(D) 72.2 cmHg</li>
+</ul>
+<h3>零基礎讀題</h3>
+<ul>
+<li>題目要求 cmHg。若草稿先算出 mmHg，還差最後一步。水銀柱每 10 mm 等於 1 cm，因此毫米數除以 10 才會變成公分數。</li>
+<li>也可先算所測壓力占 1 atm 的幾倍，再用這個倍數乘上 76 cmHg。一開始小於 1 atm，換完也應低於 76 cmHg。</li>
+</ul>
+<h3>逐步詳解</h3>
+<ol>
+<li>1 atm≈1013 hPa，也等於 760 mmHg。由 10 mm＝1 cm，760 mmHg＝76 cmHg。</li>
+<li>962.35 hPa÷1013 hPa/atm＝0.95 atm，亦即標準大氣壓的 95%。</li>
+<li>再乘 76 cmHg/atm，得 0.95×76＝72.2 cmHg。也可以先算 0.95×760＝722 mmHg，再除以 10 得到相同結果。</li>
+</ol>
+<p class="answer"><strong>正解　(D) 72.2 cmHg</strong></p>
+<h3>選項解析</h3>
+<ul>
+<li><strong>(A) 錯誤</strong>。79.8 cmHg 是 76 cmHg 的 105%，代表大於 1 atm，方向相反。</li>
+<li><strong>(B) 錯誤</strong>。76.0 cmHg 是 1 atm 的等值，本題的 962.35 hPa 小於 1013 hPa。</li>
+<li><strong>(C) 錯誤</strong>。68.4 cmHg＝0.90×76，只相當於 0.90 atm，比本題的 0.95 atm 小。</li>
+<li><strong>(D) 正確</strong>。72.2 cmHg 恰為 76 cmHg 的 95%，符合題給壓力。</li>
+</ul>
+</div>
+<details class="guide"><summary>單元觀念與跟做小例題</summary>
+<div class="prose"><h3>這一章先懂什麼</h3>
+<p><strong>換單位不改變原本的壓力。</strong> hPa、atm、torr 和 cmHg 都可表示壓力。換單位時，乘上一個代表同一壓力的比值，讓原單位在分子和分母互相約掉。</p>
+<p>題卷採 1 atm 約等於 1013 hPa，也採 1 atm＝760 torr＝760 mmHg。760 mmHg 可寫成 76 cmHg，因為水銀柱高度從毫米換成公分要除以 10。若用 Pa 表示，1 hPa＝100 Pa，所以 1013 hPa 對應 101300 Pa。</p>
+<h3>基礎版第 3 題的變化</h3>
+<p><strong>這組先練什麼</strong>　先用題給的 hPa 數字除以 1013 取得 atm，再依題意保留 atm、乘 760 求 torr，或乘 76 求 cmHg。</p>
+<p><strong>跟做小例題</strong>　506.5 hPa 是 1013 hPa 的一半，所以約等於 0.50 atm、380 torr 或 38 cmHg。數字不同，表示的是相同大小的壓力。</p>
+</div></details></template>
+<template id="options-08"><option value="3-1">第 3-1 題</option>
+<option value="3-2">第 3-2 題</option>
+<option value="3-3">第 3-3 題</option></template>
+  <script>
+    const unitSelect = document.getElementById('unit');
+    const questionSelect = document.getElementById('question');
+    const solution = document.getElementById('solution');
+    const selectionStatus = document.getElementById('selection-status');
+    let displayedUnit = unitSelect.value;
+
+    function showQuestion(unit, number, announce = false) {
+      if (unit !== displayedUnit) {
+        unitSelect.value = unit;
+        const options = document.getElementById('options-' + unit);
+        questionSelect.replaceChildren(options.content.cloneNode(true));
+        displayedUnit = unit;
+      }
+      const requestedQuestion = document.getElementById('question-' + unit + '-' + number);
+      questionSelect.value = requestedQuestion ? number : questionSelect.options[0].value;
+
+      const template = document.getElementById('question-' + unit + '-' + questionSelect.value);
+      solution.replaceChildren(template.content.cloneNode(true));
+      if (announce) {
+        const unitName = solution.querySelector('.unit-name').textContent;
+        const heading = solution.querySelector('h2').textContent;
+        selectionStatus.textContent = '已顯示' + unitName + '，' + heading;
+      }
+    }
+
+    function showCurrentLocation(announce = false) {
+      const match = /^#(\d{2})\/(\d+-\d+)$/.exec(window.location.hash);
+      const unit = match && document.getElementById('options-' + match[1])
+        ? match[1]
+        : unitSelect.options[0].value;
+      showQuestion(unit, match?.[2], announce);
+    }
+
+    function saveSelection() {
+      const hash = '#' + unitSelect.value + '/' + questionSelect.value;
+      if (window.location.hash !== hash) window.location.hash = hash;
+    }
+
+    unitSelect.addEventListener('change', () => {
+      showQuestion(unitSelect.value, undefined, true);
+      saveSelection();
+    });
+    questionSelect.addEventListener('change', () => {
+      showQuestion(unitSelect.value, questionSelect.value, true);
+      saveSelection();
+    });
+    window.addEventListener('hashchange', () => {
+      const visibleHash = '#' + displayedUnit + '/' + questionSelect.value;
+      if (window.location.hash !== visibleHash) showCurrentLocation(true);
+    });
+    showCurrentLocation();
+  </script>
+</body>
+</html>
